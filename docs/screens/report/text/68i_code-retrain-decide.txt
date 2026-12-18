@@ -1,0 +1,58 @@
+def decide(client, task, min_gain, today):
+    """Quyết định thăng hạng cho một task. Trả về (decision, champion_version_sau, dòng log)."""
+    cand = next((c for c in T.CANDS if c["task"] == task), None)
+    name = NAMES[task]
+    if cand is None:
+        return "error", None, f"{name}: không có ứng viên"
+    run_metrics = client.get_run(cand["run_id"]).data.metrics
+    forced = min_gain <= -1  # chế độ ÉP (chỉ để kiểm thử đường thăng hạng): challenger luôn thắng
+    champ = champion_info(client, name)
+    ver = cand["version"]
+    if champ is None:
+        client.set_registered_model_alias(name, "champion", str(ver))
+        client.set_tag(cand["run_id"], "decision", "initial")
+        return "initial", ver, f"{name}: chưa có champion, v{ver} lên luôn"
+    if int(champ.version) == ver:
+        return "kept_champion", ver, f"{name}: ứng viên trùng champion"
+    cval, err = score_champion(task, name)
+    if err:
+        client.set_tag(cand["run_id"], "decision", "champion_unscorable")
+        return "kept_champion", int(champ.version), err + " -> giữ champion"
+    if task == "serving":
+        new_f, new_t = run_metrics["fare_mae"], run_metrics.get("tip_mae", float("nan"))
+        gain = (cval["fare_mae"] - new_f) / cval["fare_mae"]
+        tip_ok = (new_t != new_t) or (cval["tip_mae"] != cval["tip_mae"]) or new_t <= cval["tip_mae"] * 1.02
+        win = (gain >= min_gain and tip_ok) or forced
+        detail = (f"fare_mae mới {new_f:.3f} so với champion {cval['fare_mae']:.3f} (cải thiện {gain * 100:+.2f}%); "
+                  f"tip_mae mới {new_t:.3f} so với {cval['tip_mae']:.3f} ({'không tệ quá 2%' if tip_ok else 'TỆ HƠN QUÁ 2%'})"
+                  f"{', CHẾ ĐỘ ÉP' if forced else ''}")
+        client.log_metric(cand["run_id"], "champion_fare_mae", cval["fare_mae"])
+    else:
+        new = run_metrics[cand["metric"]]
+        gain = (cval - new) / cval if cand["lower"] else (new - cval) / cval
+        win = gain >= min_gain or forced
+        detail = f"{cand['metric']} mới {new:.4f} so với champion {cval:.4f} (cải thiện {gain * 100:+.2f}%, ngưỡng {min_gain * 100:.2f}%{', CHẾ ĐỘ ÉP' if forced else ''})"
+        client.log_metric(cand["run_id"], f"champion_{cand['metric']}", float(cval))
+    if win:
+        client.set_registered_model_alias(name, "previous", str(champ.version))
+        client.set_registered_model_alias(name, "champion", str(ver))
+        client.set_tag(cand["run_id"], "decision", "promoted")
+        return "promoted", ver, f"{name}: THĂNG HẠNG v{ver} (champion cũ v{champ.version} -> previous). {detail}"
+    client.set_registered_model_alias(name, f"rejected-{today}", str(ver))
+    client.set_tag(cand["run_id"], "decision", "rejected")
+    return "rejected", int(champ.version), f"{name}: TỪ CHỐI v{ver} (gắn alias rejected-{today}), giữ champion v{champ.version}. {detail}"
+
+
+def drift_table(con, client, tr_df, te_df, retrain_id, prior_champ):
+    """PSI của 4 đặc trưng: mẫu train mới so với mẫu train của champion cũ (artifact reference_stats.json); không có thì train so với holdout."""
+    ref, base = None, "train_vs_holdout"
+    if prior_champ is not None:
+        try:
+            p = mlflow.artifacts.download_artifacts(run_id=prior_champ.run_id, artifact_path="reference_stats.json")
+            import json
+            ref = json.load(open(p, encoding="utf-8"))
+            base = "champion_reference"
+        except Exception:
+            ref = None
+    cur = tr_df
+    if ref is None:

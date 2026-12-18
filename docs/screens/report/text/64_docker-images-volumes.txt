@@ -1,0 +1,38 @@
+$ docker images
+REPOSITORY                            TAG                                     SIZE
+nyc-taxi-ml                           1                                       1.06GB
+nyc-taxi-minio-dashboard              latest                                  802MB
+nyc-taxi-minio-producer               latest                                  404MB
+nyc-taxi-spark                        3.5.3                                   1.41GB
+nyc-taxi-producer                     latest                                  404MB
+nyc-taxi-dashboard                    latest                                  803MB
+postgres                              16-alpine                               300MB
+pgsty/minio                           latest                                  148MB
+apache/kafka                          3.8.0                                   386MB
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     nyc-taxi-minio_ivy-cache
+local     nyc-taxi-minio_kafka-data
+local     nyc-taxi-minio_metastore
+local     nyc-taxi-minio_mlflow-pg
+local     nyc-taxi_ivy-cache
+local     nyc-taxi_kafka-data
+local     nyc-taxi_metastore
+
+$ docker network ls
+NETWORK ID     NAME                     DRIVER    SCOPE
+4724caadbcce   nyc-taxi-minio_default   bridge    local
+
+$ docker ps
+NAMES                STATUS                       PORTS
+taxi-live-producer   Up 9 minutes                 
+ml-scheduler         Up 25 minutes                
+mlflow               Up 25 minutes (healthy)      0.0.0.0:5050->5000/tcp, [::]:5050->5000/tcp
+dashboard            Up 53 minutes                0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+ml-serve             Up About an hour (healthy)   0.0.0.0:5001->5001/tcp, [::]:5001->5001/tcp
+mlflow-postgres      Up 2 hours (healthy)         5432/tcp
+spark-thrift         Up 2 hours (healthy)         0.0.0.0:10000->10000/tcp, [::]:10000->10000/tcp
+spark-master         Up 2 hours                   0.0.0.0:4040->4040/tcp, [::]:4040->4040/tcp, 0.0.0.0:7077-7079->7077-7079/tcp, [::]:7077-7079->7077-7079/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+minio                Up 2 hours                   0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+kafka                Up 2 hours (healthy)         0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp

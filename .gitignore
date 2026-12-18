@@ -1,0 +1,17 @@
+# Bí mật và cấu hình riêng từng máy
+.env
+.env.worker
+# Dữ liệu và trạng thái chạy
+data/
+minio/
+logs/
+ml_state/
+*.parquet
+*.csv.gz
+# Bản nén ảnh bằng chứng (ảnh gốc vẫn nằm trong docs/screens/report)
+docs/screens/*.zip
+# Rác hệ điều hành / Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

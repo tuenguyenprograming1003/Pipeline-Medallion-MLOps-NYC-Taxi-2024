@@ -1,0 +1,60 @@
+def task_fare(con, client, tr_all, te_all=None):
+    """tr_all/te_all: DataFrame đã qua prep(). Không có te_all thì chia theo tháng cuối."""
+    print("\n=== Bài 2: ước tính cước và tip (có đặc trưng thời gian) ===")
+    ok = lambda d: d[(d["fare_amount"].between(3, 200)) & (d["trip_distance"].between(0.1, 60))].copy()  # noqa: E731
+    if te_all is None:
+        d = ok(tr_all)
+        test_mask, how = split_by_time(d)
+        tr, te = d[~test_mask], d[test_mask]
+    else:
+        tr, te = ok(tr_all), ok(te_all)
+        how = f"giai đoạn gần nhất: {te['pickup_ts'].min().date()} đến {te['pickup_ts'].max().date()}"
+    print(f"  train {len(tr):,}, test {len(te):,} chuyến ({how})")
+    mlflow.set_experiment("taxi-fare-tip")
+    common = {"n_train": len(tr), "n_test": len(te), "test_split": how}
+    REFERENCE.clear()
+    REFERENCE.update(reference_stats(tr))
+
+    # --- cước ---
+    lin = LinearRegression().fit(tr[["trip_distance"]], tr["fare_amount"])
+    m0 = reg_metrics(te["fare_amount"], lin.predict(te[["trip_distance"]]))
+    log_run("fare", "baseline_linear_distance", {**common, "features": "trip_distance"}, m0, tags={"role": "baseline"})
+    fare_model = hgb().fit(tr[FARE_FEATS], tr["fare_amount"])
+    pf = fare_model.predict(te[FARE_FEATS])
+    m1 = reg_metrics(te["fare_amount"], pf)
+    importance("fare", fare_model, te[FARE_FEATS], te["fare_amount"].values)
+    trend = fit_trend(fare_model, tr)
+    print(f"  xu hướng giá: {trend['monthly_pct']:+.3f}%/tháng, CI95 độ dốc/ngày [{trend['ci_lo']}, {trend['ci_hi']}], "
+          f"áp dụng={trend['applied']} ({trend['reason']})")
+    fig, ax = plt.subplots(figsize=(5, 5))
+    sub = te.sample(min(5000, len(te)), random_state=SEED)
+    ax.scatter(sub["fare_amount"], fare_model.predict(sub[FARE_FEATS]), s=4, alpha=.35, color="#257de0")
+    lim = [0, 120]; ax.plot(lim, lim, color="#c0353b", lw=1); ax.set_xlim(lim); ax.set_ylim(lim)
+    ax.set_xlabel("Cước thực tế (USD)"); ax.set_ylabel("Cước dự đoán (USD)"); ax.set_title("Cước: dự đoán và thực tế"); fig.tight_layout()
+    rid_fare = log_run("fare", "gbm_fare_regressor", {**common, "features": ",".join(FARE_FEATS), "max_iter": 300, "learning_rate": 0.1},
+                       m1, model=fare_model, example=tr[FARE_FEATS].head(5), tags={"role": "candidate"}, figs={"fare_scatter.png": fig})
+    print(f"  cước: baseline MAE ${m0['mae']:.2f} R2 {m0['r2']:.3f} -> GBM MAE ${m1['mae']:.2f} R2 {m1['r2']:.3f}")
+
+    def fare_scorer(mdl):
+        return reg_metrics(te["fare_amount"], mdl.predict(te[list(mdl.feature_names_in_)]))["mae"]
+
+    register(client, rid_fare, "model", "taxi-fare-regressor", "mae", task="fare", scorer=fare_scorer)
+
+    ev = te.sample(min(3000, len(te)), random_state=SEED)
+    emit("ml_fare_eval", pd.DataFrame({
+        "trip_distance": ev["trip_distance"].values, "actual": ev["fare_amount"].values,
+        "predicted": fare_model.predict(ev[FARE_FEATS]) * trend_factor(ev["pickup_ts"], trend), "baseline": lin.predict(ev[["trip_distance"]]),
+    }), "fare")
+
+    # --- tip % (chỉ thẻ tín dụng: tiền mặt không ghi tip) ---
+    ctr = tr[(tr["payment_type"] == 1) & tr["tip_pct"].between(0, 100)]
+    cte = te[(te["payment_type"] == 1) & te["tip_pct"].between(0, 100)]
+    mean_tip = float(ctr["tip_pct"].mean())
+    mt0 = reg_metrics(cte["tip_pct"], np.full(len(cte), mean_tip))
+    log_run("tip", "baseline_mean_tip_pct", {**common, "mean_tip_pct": round(mean_tip, 2)}, mt0, tags={"role": "baseline"})
+    tip_model = hgb(max_iter=250, learning_rate=0.08, max_leaf_nodes=31).fit(ctr[TIP_FEATS], ctr["tip_pct"])
+    pt = tip_model.predict(cte[TIP_FEATS])
+    mt1 = reg_metrics(cte["tip_pct"], pt)
+    importance("tip", tip_model, cte[TIP_FEATS], cte["tip_pct"].values)
+    rid_tip = log_run("tip", "gbm_tip_regressor", {**common, "features": ",".join(TIP_FEATS), "target": "tip_pct (thẻ tín dụng)"},
+                      mt1, model=tip_model, example=ctr[TIP_FEATS].head(5), tags={"role": "candidate"})

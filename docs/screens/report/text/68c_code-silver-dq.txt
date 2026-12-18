@@ -1,0 +1,60 @@
+# ---------- 2. Data Quality gate: gắn lý do loại ----------
+def rule(cond, name):
+    return F.when(cond, F.lit(name))
+
+
+reasons = F.filter(
+    F.array(
+        rule(F.col("pickup_ts").isNull() | F.col("dropoff_ts").isNull(), "null_timestamp"),
+        rule(F.col("dropoff_ts") < F.col("pickup_ts"), "dropoff_before_pickup"),
+        rule(
+            (F.col("pickup_ts") < F.to_timestamp(F.lit("2024-01-01")))
+            | (F.col("pickup_ts") >= F.to_timestamp(F.lit("2025-01-01"))),
+            "pickup_outside_2024",
+        ),
+        rule(F.col("trip_minutes") < 1, "duration_under_1min"),
+        rule(F.col("trip_minutes") > 360, "duration_over_6h"),
+        rule(F.col("trip_distance").isNull() | (F.col("trip_distance") <= 0) | (F.col("trip_distance") > 100),
+             "distance_out_of_range"),
+        rule(F.col("fare_amount").isNull() | (F.col("fare_amount") <= 0) | (F.col("fare_amount") > 1000),
+             "fare_out_of_range"),
+        rule(F.col("total_amount").isNull() | (F.col("total_amount") <= 0), "total_non_positive"),
+        rule(F.col("tip_amount") < 0, "negative_tip"),
+        rule(F.col("pu_location_id").isNull() | ~F.col("pu_location_id").between(1, 265), "invalid_pickup_zone"),
+        rule(F.col("do_location_id").isNull() | ~F.col("do_location_id").between(1, 265), "invalid_dropoff_zone"),
+        rule(F.col("passenger_count").isNotNull() & ~F.col("passenger_count").between(1, 6),
+             "invalid_passenger_count"),
+    ),
+    lambda x: x.isNotNull(),
+)
+
+flagged = t.withColumn("reject_reasons", reasons).persist(StorageLevel.DISK_ONLY)
+n_total = flagged.count()
+print(f"[SILVER] đã parse {n_total:,} dòng từ Bronze")
+
+# ---------- 3. Dòng hợp lệ -> trips_clean (khử trùng + cột dẫn xuất) ----------
+DEDUP_KEYS = ["vendor_id", "pickup_ts", "dropoff_ts", "pu_location_id", "do_location_id",
+              "trip_distance", "total_amount"]
+
+clean = (
+    flagged.filter(F.size("reject_reasons") == 0)
+    .drop("reject_reasons")
+    .dropDuplicates(DEDUP_KEYS)
+    .withColumn("pickup_date", F.to_date("pickup_ts"))
+    .withColumn("pickup_hour", F.hour("pickup_ts"))
+    .withColumn("pickup_dow", F.dayofweek("pickup_ts"))  # 1 = Chủ nhật
+    .withColumn("pickup_month", F.date_format("pickup_ts", "yyyy-MM"))
+    # Tiền tip chỉ được ghi nhận với thẻ tín dụng (payment_type = 1)
+    .withColumn("tip_pct", F.when((F.col("payment_type") == 1) & (F.col("fare_amount") > 0),
+                                  F.round(F.col("tip_amount") / F.col("fare_amount") * 100, 2)))
+)
+(clean.repartition(12, "pickup_month").write.mode("overwrite")
+ .partitionBy("pickup_month").parquet(f"{LAKE}/silver/trips_clean"))
+n_clean = spark.read.parquet(f"{LAKE}/silver/trips_clean").count()
+
+# ---------- 4. Dòng bị loại ----------
+rejected = flagged.filter(F.size("reject_reasons") > 0)
+rejected.coalesce(4).write.mode("overwrite").parquet(f"{LAKE}/silver/trips_rejected")
+
+# ---------- 5. Báo cáo chất lượng dữ liệu ----------
+n_valid = flagged.filter(F.size("reject_reasons") == 0).count()

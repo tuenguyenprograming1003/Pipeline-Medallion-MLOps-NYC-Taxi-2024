@@ -1,0 +1,59 @@
+file: checkpoints/20261218084151.json (tổng 7 checkpoint)
+{
+  "retrain_id": "rt-20261218084151",
+  "finished_at": "2026-12-18T08:51:18.150272+00:00",
+  "status": "ok",
+  "trigger": "manual",
+  "data_until": "2024-12-31 23:59:58",
+  "rows_used": 39176669,
+  "include_live": false,
+  "new_rows": -102566,
+  "cutoff": "2024-12-17 23:59:58",
+  "holdout_days": 14,
+  "min_gain": -1.0,
+  "decisions": {
+    "forecast": "promoted",
+    "fare": "promoted",
+    "tip": "promoted",
+    "anomaly": "promoted",
+    "serving": "promoted"
+  },
+  "details": {
+    "forecast": "taxi-demand-forecaster: THĂNG HẠNG v12 (champion cũ v10 -> previous). wape_pct mới 23.7078 so với champion 23.7078 (cải thiện +0.00%, ngưỡng -100.00%, CHẾ ĐỘ ÉP)",
+    "fare": "taxi-fare-regressor: THĂNG HẠNG v11 (champion cũ v9 -> previous). mae mới 2.7685 so với champion 2.5277 (cải thiện -9.52%, ngưỡng -100.00%, CHẾ ĐỘ ÉP)",
+    "tip": "taxi-tip-regressor: THĂNG HẠNG v11 (champion cũ v9 -> previous). mae mới 6.9948 so với champion 6.8881 (cải thiện -1.55%, ngưỡng -100.00%, CHẾ ĐỘ ÉP)",
+    "anomaly": "taxi-anomaly-detector: THĂNG HẠNG v12 (champion cũ v10 -> previous). injected_auc mới 0.9661 so với champion 0.9705 (cải thiện -0.46%, ngưỡng -100.00%, CHẾ ĐỘ ÉP)",
+    "serving": "taxi-trip-estimator: THĂNG HẠNG v11 (champion cũ v9 -> previous). fare_mae mới 2.769 so với champion 2.534 (cải thiện -9.27%); tip_mae mới 7.447 so với 7.284 (TỆ HƠN QUÁ 2%), CHẾ ĐỘ ÉP"
+  },
+  "champions": {
+    "taxi-demand-forecaster": 12,
+    "taxi-fare-regressor": 11,
+    "taxi-tip-regressor": 11,
+    "taxi-anomaly-detector": 12,
+    "taxi-trip-estimator": 11
+  },
+  "runs": {
+    "taxi-demand-forecaster": {
+      "version": 12,
+      "run_id": "eec6c4e8038c4d779e19f98ed2bd657f"
+    },
+    "taxi-fare-regressor": {
+      "version": 11,
+      "run_id": "fb4ddda57ec44a4a99d915b68f825641"
+    },
+    "taxi-tip-regressor": {
+      "version": 11,
+      "run_id": "6c79300c28964c9fb999470331b2e168"
+    },
+    "taxi-trip-estimator": {
+      "version": 11,
+      "run_id": "8cc42696d5cb4755b6248f951e325617"
+    },
+    "taxi-anomaly-detector": {
+      "version": 12,
+      "run_id": "7a8a620a43a44c6581c0d07f3ac1aed1"
+    }
+  },
+  "git_commit": "",
+  "notes": []
+}

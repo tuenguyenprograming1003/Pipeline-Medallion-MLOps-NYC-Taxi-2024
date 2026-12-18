@@ -1,0 +1,80 @@
+services:
+  # ---------- Lưu trữ dùng chung (S3) ----------
+  minio:
+    image: pgsty/minio:latest
+    container_name: minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-********}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ${MINIO_DIR:-../minio}:/data
+
+  minio-init:
+    image: amazon/aws-cli:latest
+    profiles: ["tools"]
+    restart: "no"
+    depends_on:
+      - minio
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-********}
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint: >
+      /bin/sh -c "
+      until aws --endpoint-url http://minio:9000 s3 ls > /dev/null 2>&1; do echo 'doi minio...'; sleep 2; done;
+      aws --endpoint-url http://minio:9000 s3 mb s3://lake || true;
+      aws --endpoint-url http://minio:9000 s3 mb s3://data || true;
+      aws --endpoint-url http://minio:9000 s3 mb s3://mlflow || true;
+      aws --endpoint-url http://minio:9000 s3 ls"
+
+  # Đẩy 12 file parquet + taxi_zone_lookup.csv từ ổ đĩa lên bucket data
+  uploader:
+    image: amazon/aws-cli:latest
+    profiles: ["tools"]
+    restart: "no"
+    depends_on:
+      - minio
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-********}
+      AWS_DEFAULT_REGION: us-east-1
+    volumes:
+      - ${DATA_DIR:-../data}:/data:ro
+    entrypoint: ["aws", "--endpoint-url", "http://minio:9000", "s3", "sync", "/data", "s3://data", "--exclude", "*", "--include", "*.parquet", "--include", "*.csv"]
+
+  # ---------- Ingestion ----------
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: kafka
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_LOG_SEGMENT_BYTES: 268435456
+      KAFKA_HEAP_OPTS: "-Xms512m -Xmx1g"
+    ports:
+      - "9092:9092"   # để worker từ xa đọc Kafka qua MASTER_IP:9092 (tên kafka -> MASTER_IP)
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 20s

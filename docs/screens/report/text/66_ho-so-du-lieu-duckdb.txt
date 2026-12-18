@@ -1,0 +1,57 @@
+== DESCRIBE yellow_tripdata_2024-01.parquet ==
+          column_name column_type
+             VendorID     INTEGER
+ tpep_pickup_datetime   TIMESTAMP
+tpep_dropoff_datetime   TIMESTAMP
+      passenger_count      BIGINT
+        trip_distance      DOUBLE
+           RatecodeID      BIGINT
+   store_and_fwd_flag     VARCHAR
+         PULocationID     INTEGER
+         DOLocationID     INTEGER
+         payment_type      BIGINT
+          fare_amount      DOUBLE
+                extra      DOUBLE
+              mta_tax      DOUBLE
+           tip_amount      DOUBLE
+         tolls_amount      DOUBLE
+improvement_surcharge      DOUBLE
+         total_amount      DOUBLE
+ congestion_surcharge      DOUBLE
+          Airport_fee      DOUBLE
+
+== số dòng từng file ==
+yellow_tripdata_2024-01.parquet    2,964,624
+yellow_tripdata_2024-02.parquet    3,007,526
+yellow_tripdata_2024-03.parquet    3,582,628
+yellow_tripdata_2024-04.parquet    3,514,289
+yellow_tripdata_2024-05.parquet    3,723,833
+yellow_tripdata_2024-06.parquet    3,539,193
+yellow_tripdata_2024-07.parquet    3,076,903
+yellow_tripdata_2024-08.parquet    2,979,183
+yellow_tripdata_2024-09.parquet    3,633,030
+yellow_tripdata_2024-10.parquet    3,833,771
+yellow_tripdata_2024-11.parquet    3,646,369
+yellow_tripdata_2024-12.parquet    3,668,371
+TỔNG                                 41,169,720
+
+== 5 dòng mẫu ==
+tpep_pickup_datetime  PULocationID  DOLocationID  passenger_count  trip_distance  fare_amount  tip_amount  total_amount
+ 2024-01-01 00:57:55           186            79                1           1.72         17.7        0.00         22.70
+ 2024-01-01 00:03:00           140           236                1           1.80         10.0        3.75         18.75
+ 2024-01-01 00:17:06           236            79                1           4.70         23.3        3.00         31.30
+ 2024-01-01 00:36:38            79           211                1           1.40         10.0        2.00         17.00
+ 2024-01-01 00:46:51           211           148                1           0.80          7.9        3.20         16.10
+
+== taxi_zone_lookup.csv (10 dòng đầu) ==
+ LocationID       Borough                    Zone service_zone
+          1           EWR          Newark Airport          EWR
+          2        Queens             Jamaica Bay    Boro Zone
+          3         Bronx Allerton/Pelham Gardens    Boro Zone
+          4     Manhattan           Alphabet City  Yellow Zone
+          5 Staten Island           Arden Heights    Boro Zone
+          6 Staten Island Arrochar/Fort Wadsworth    Boro Zone
+          7        Queens                 Astoria    Boro Zone
+          8        Queens            Astoria Park    Boro Zone
+          9        Queens              Auburndale    Boro Zone
+         10        Queens            Baisley Park    Boro Zone

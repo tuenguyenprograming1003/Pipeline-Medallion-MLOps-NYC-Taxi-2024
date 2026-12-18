@@ -1,0 +1,140 @@
+Connecting to jdbc:hive2://localhost:10000
+Connected to: Spark SQL (version 3.5.3)
+Driver: Hive JDBC (version 2.3.9)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+0: jdbc:hive2://localhost:10000> USE nyc;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.074 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- Q1. Số liệu theo lớp (bằng chứng pipeline đã chạy đủ)
+0: jdbc:hive2://localhost:10000> SELECT layer, table_name, rows FROM pipeline_counts ORDER BY layer, table_name;
++-----------+------------------+-----------+
+|   layer   |    table_name    |   rows    |
++-----------+------------------+-----------+
+| 1_bronze  | trips_batch      | 38205096  |
+| 1_bronze  | trips_kafka      | 2964624   |
+| 2_silver  | trips_clean      | 39176669  |
+| 2_silver  | trips_rejected   | 1993048   |
+| 3_gold    | daily_summary    | 366       |
+| 3_gold    | hourly_demand    | 168       |
+| 3_gold    | payment_monthly  | 60        |
+| 3_gold    | top_routes       | 200       |
+| 3_gold    | zone_revenue     | 262       |
++-----------+------------------+-----------+
+9 rows selected (0.227 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- Q2. Chất lượng dữ liệu: vì sao dòng bị loại
+0: jdbc:hive2://localhost:10000> SELECT metric, rows, pct_of_total FROM dq_summary ORDER BY rows DESC;
++--------------------------+-----------+---------------+
+|          metric          |   rows    | pct_of_total  |
++--------------------------+-----------+---------------+
+| total_rows               | 41169720  | 100.0         |
+| valid_rows               | 39176672  | 95.159        |
+| clean_rows               | 39176669  | 95.159        |
+| rejected_rows            | 1993048   | 4.841         |
+| distance_out_of_range    | 777918    | 1.89          |
+| fare_out_of_range        | 748320    | 1.818         |
+| total_non_positive       | 614406    | 1.492         |
+| duration_under_1min      | 501570    | 1.218         |
+| invalid_passenger_count  | 401638    | 0.976         |
+| duration_over_6h         | 22023     | 0.053         |
+| dropoff_before_pickup    | 1575      | 0.004         |
+| negative_tip             | 1331      | 0.003         |
+| pickup_outside_2024      | 56        | 0.0           |
+| duplicates_removed       | 3         | 0.0           |
++--------------------------+-----------+---------------+
+14 rows selected (0.169 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- Q3. Doanh thu và số chuyến theo tháng
+0: jdbc:hive2://localhost:10000> SELECT substr(CAST(trip_date AS STRING), 1, 7) AS month, SUM(trips) AS trips, ROUND(SUM(revenue), 0) AS revenue
+. . . . . . . . . . . . . . . .> FROM daily_summary GROUP BY substr(CAST(trip_date AS STRING), 1, 7) ORDER BY month;
++----------+----------+---------------+
+|  month   |  trips   |    revenue    |
++----------+----------+---------------+
+| 2024-01  | 2828658  | 7.7308434E7   |
+| 2024-02  | 2858575  | 7.7850898E7   |
+| 2024-03  | 3389196  | 9.4418226E7   |
+| 2024-04  | 3364374  | 9.4833284E7   |
+| 2024-05  | 3565988  | 1.0341911E8   |
+| 2024-06  | 3381805  | 9.7002294E7   |
+| 2024-07  | 2934468  | 8.5022817E7   |
+| 2024-08  | 2830683  | 8.26751E7     |
+| 2024-09  | 3442285  | 1.0145237E8   |
+| 2024-10  | 3634585  | 1.0669031E8   |
+| 2024-11  | 3469990  | 9.8761944E7   |
+| 2024-12  | 3476062  | 1.02061303E8  |
++----------+----------+---------------+
+12 rows selected (0.353 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- Q4. Top 10 khu vực đón khách theo doanh thu
+0: jdbc:hive2://localhost:10000> SELECT borough, zone, trips, revenue, avg_tip_pct FROM zone_revenue ORDER BY revenue DESC LIMIT 10;
++------------+-------------------------------+----------+-----------------+--------------+
+|  borough   |             zone              |  trips   |     revenue     | avg_tip_pct  |
++------------+-------------------------------+----------+-----------------+--------------+
+| Queens     | JFK Airport                   | 1840093  | 1.5275871686E8  | 19.54        |
+| Queens     | LaGuardia Airport             | 1247995  | 8.556495673E7   | 24.81        |
+| Manhattan  | Midtown Center                | 1838605  | 4.642146748E7   | 25.45        |
+| Manhattan  | Upper East Side South         | 1847286  | 3.83158749E7    | 27.03        |
+| Manhattan  | Times Sq/Theatre District     | 1321086  | 3.828922885E7   | 25.5         |
+| Manhattan  | Upper East Side North         | 1668052  | 3.525693727E7   | 26.4         |
+| Manhattan  | Midtown East                  | 1364616  | 3.354645903E7   | 25.44        |
+| Manhattan  | Penn Station/Madison Sq West  | 1306323  | 3.343628525E7   | 24.58        |
+| Manhattan  | Midtown North                 | 1122250  | 2.836630635E7   | 25.76        |
+| Manhattan  | Lincoln Square East           | 1264168  | 2.826076707E7   | 26.46        |
++------------+-------------------------------+----------+-----------------+--------------+
+10 rows selected (0.103 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- Q5. Giờ cao điểm theo thứ trong tuần
+0: jdbc:hive2://localhost:10000> SELECT dow_name, pickup_hour, trips FROM hourly_demand ORDER BY trips DESC LIMIT 10;
++-----------+--------------+---------+
+| dow_name  | pickup_hour  |  trips  |
++-----------+--------------+---------+
+| Thu       | 18           | 456596  |
+| Wed       | 18           | 439994  |
+| Tue       | 18           | 425747  |
+| Thu       | 17           | 423848  |
+| Fri       | 18           | 418322  |
+| Wed       | 17           | 410565  |
+| Thu       | 21           | 400219  |
+| Thu       | 19           | 397543  |
+| Tue       | 17           | 395521  |
+| Sat       | 18           | 392881  |
++-----------+--------------+---------+
+10 rows selected (0.092 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- Q6. 10 tuyến phổ biến nhất
+0: jdbc:hive2://localhost:10000> SELECT pickup_zone, dropoff_zone, trips, avg_fare FROM top_routes ORDER BY trips DESC LIMIT 10;
++------------------------+------------------------+---------+-----------+
+|      pickup_zone       |      dropoff_zone      |  trips  | avg_fare  |
++------------------------+------------------------+---------+-----------+
+| Upper East Side South  | Upper East Side North  | 272471  | 8.89      |
+| Upper East Side North  | Upper East Side South  | 234724  | 9.4       |
+| Upper East Side South  | Upper East Side South  | 179602  | 7.37      |
+| Upper East Side North  | Upper East Side North  | 175314  | 6.71      |
+| Midtown Center         | Upper East Side South  | 128172  | 10.32     |
+| Upper East Side South  | Midtown Center         | 113508  | 10.84     |
+| Midtown Center         | Upper East Side North  | 107093  | 14.33     |
+| Upper East Side South  | Midtown East           | 104213  | 9.82      |
+| Upper West Side South  | Lincoln Square East    | 102183  | 7.94      |
+| Lincoln Square East    | Upper West Side South  | 101900  | 8.12      |
++------------------------+------------------------+---------+-----------+
+10 rows selected (0.085 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> -- Q7. Tỷ lệ tip trung bình theo hình thức thanh toán
+0: jdbc:hive2://localhost:10000> SELECT payment_type_name, SUM(trips) AS trips, ROUND(AVG(avg_tip_pct), 2) AS avg_tip_pct
+. . . . . . . . . . . . . . . .> FROM payment_monthly GROUP BY payment_type_name ORDER BY trips DESC;
++--------------------+-----------+--------------+
+| payment_type_name  |   trips   | avg_tip_pct  |
++--------------------+-----------+--------------+
+| Credit card        | 29806687  | 25.08        |
+| Cash               | 5175982   | NULL         |
+| Other              | 3688506   | NULL         |
+| Dispute            | 366429    | NULL         |
+| No charge          | 139065    | NULL         |
++--------------------+-----------+--------------+
+5 rows selected (0.14 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> Closing: 0: jdbc:hive2://localhost:10000

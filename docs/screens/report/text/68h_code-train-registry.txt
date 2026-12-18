@@ -1,0 +1,61 @@
+    new_val = client.get_run(run_id).data.metrics.get(metric)
+    try:
+        cur = client.get_model_version_by_alias(name, "champion")
+        cur_val = client.get_run(cur.run_id).data.metrics.get(metric)
+    except Exception:
+        cur, cur_val = None, None
+    better = cur_val is None or new_val is None or (new_val < cur_val if lower else new_val > cur_val)
+    if better:
+        if cur is not None:
+            client.set_registered_model_alias(name, "previous", cur.version)
+        client.set_registered_model_alias(name, "champion", version)
+    print(f"  [registry] {name} v{version}: {metric}={new_val:.4g} (champion cũ: {cur_val if cur_val is None else round(cur_val, 4)}) -> "
+          f"{'THĂNG HẠNG champion' if better else 'giữ champion cũ'}")
+    return better
+
+
+def register(client, run_id, artifact, name, metric, lower=True, task=None, scorer=None):
+    mv = mlflow.register_model(f"runs:/{run_id}/{artifact}", name)
+    CANDS.append(dict(task=task, name=name, version=int(mv.version), run_id=run_id, metric=metric, lower=lower, scorer=scorer))
+    if PROMOTE:
+        DECISIONS[task] = "promoted" if promote(client, name, mv.version, run_id, metric, lower) else "kept_champion"
+    else:
+        print(f"  [registry] {name} v{mv.version}: đăng ký làm challenger "
+              f"({metric}={client.get_run(run_id).data.metrics.get(metric, float('nan')):.4g})")
+    return int(mv.version)
+
+
+# ---------------------------------------------------------------- nạp dữ liệu
+COLS = ("pickup_ts::TIMESTAMP AS pickup_ts, pickup_hour, pickup_dow, passenger_count, trip_distance, rate_code_id, "
+        "pu_location_id, do_location_id, payment_type, fare_amount, tip_amount, tolls_amount, total_amount, trip_minutes, tip_pct")
+
+
+def live_available(con):
+    try:
+        return con.execute(f"SELECT count(*) FROM read_parquet('{SILVER_LIVE}')").fetchone()[0] > 0
+    except Exception:
+        return False
+
+
+def source_sql(con, include_live):
+    q = f"SELECT {COLS} FROM read_parquet('{SILVER}', hive_partitioning=true)"
+    if include_live and live_available(con):
+        q += f" UNION ALL SELECT {COLS} FROM read_parquet('{SILVER_LIVE}')"
+    return q
+
+
+def source_state(con, include_live):
+    """Số dòng và dấu thời gian lớn nhất của nguồn dữ liệu đang dùng (để phát hiện dữ liệu mới)."""
+    n, mx = con.execute(f"SELECT count(*), max(pickup_ts) FROM ({source_sql(con, include_live)})").fetchone()
+    return {"rows": int(n), "max_ts": pd.Timestamp(mx).strftime("%Y-%m-%d %H:%M:%S"), "include_live": bool(include_live and live_available(con))}
+
+
+def prep(df):
+    """Ép kiểu và gắn pickup_date + đặc trưng lịch."""
+    df["pickup_ts"] = pd.to_datetime(df["pickup_ts"])
+    df["passenger_count"] = df["passenger_count"].fillna(1).astype(int)
+    df["rate_code_id"] = df["rate_code_id"].fillna(1).astype(int)
+    for c in ("pickup_hour", "pickup_dow", "pu_location_id", "do_location_id", "payment_type"):
+        df[c] = df[c].fillna(0).astype(int)
+    df["pickup_date"] = df["pickup_ts"].dt.strftime("%Y-%m-%d")
+    uniq = pd.Series(df["pickup_date"].unique())

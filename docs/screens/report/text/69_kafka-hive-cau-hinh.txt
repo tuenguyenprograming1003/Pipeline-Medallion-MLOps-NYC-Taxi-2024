@@ -1,0 +1,36 @@
+Topic: taxi.trips.raw	TopicId: NoZ13h9MTduMRN3SGZTJFw	PartitionCount: 3	ReplicationFactor: 1	Configs: segment.bytes=268435456
+Topic: taxi.trips.live	TopicId: ZV5nS2G-Tse1FKg-EmcY1g	PartitionCount: 3	ReplicationFactor: 1	Configs: segment.bytes=268435456
+
++------------+
+| namespace  |
++------------+
+| default    |
+| nyc        |
++------------+
++-------------------------------+----------------------------------------------------+----------+
+|           col_name            |                     data_type                      | comment  |
++-------------------------------+----------------------------------------------------+----------+
+| trip_date                     | date                                               | NULL     |
+| trips                         | bigint                                             | NULL     |
+| revenue                       | double                                             | NULL     |
+| avg_fare                      | double                                             | NULL     |
+| avg_distance_mi               | double                                             | NULL     |
+| avg_trip_minutes              | double                                             | NULL     |
+| avg_tip_pct                   | double                                             | NULL     |
+|                               |                                                    |          |
+| # Detailed Table Information  |                                                    |          |
+| Catalog                       | spark_catalog                                      |          |
+| Database                      | nyc                                                |          |
+| Table                         | daily_summary                                      |          |
+| Owner                         | root                                               |          |
+| Created Time                  | Wed Dec 16 07:42:36 UTC 2026                       |          |
+| Last Access                   | UNKNOWN                                            |          |
+| Created By                    | Spark 3.5.3                                        |          |
+| Type                          | EXTERNAL                                           |          |
+| Provider                      | parquet                                            |          |
+| Statistics                    | 13091 bytes                                        |          |
+| Location                      | s3a://lake/gold/daily_summary                      |          |
+| Serde Library                 | org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe |          |
+| InputFormat                   | org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat |          |
+| OutputFormat                  | org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat |          |
++-------------------------------+----------------------------------------------------+----------+

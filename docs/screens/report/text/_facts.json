@@ -1,0 +1,628 @@
+{
+ "dq_summary": [
+  {
+   "metric": "invalid_passenger_count",
+   "rows": 401638,
+   "pct_of_total": 0.976
+  },
+  {
+   "metric": "fare_out_of_range",
+   "rows": 748320,
+   "pct_of_total": 1.818
+  },
+  {
+   "metric": "distance_out_of_range",
+   "rows": 777918,
+   "pct_of_total": 1.89
+  },
+  {
+   "metric": "pickup_outside_2024",
+   "rows": 56,
+   "pct_of_total": 0.0
+  },
+  {
+   "metric": "duration_over_6h",
+   "rows": 22023,
+   "pct_of_total": 0.053
+  },
+  {
+   "metric": "negative_tip",
+   "rows": 1331,
+   "pct_of_total": 0.003
+  },
+  {
+   "metric": "total_non_positive",
+   "rows": 614406,
+   "pct_of_total": 1.492
+  },
+  {
+   "metric": "duration_under_1min",
+   "rows": 501570,
+   "pct_of_total": 1.218
+  },
+  {
+   "metric": "dropoff_before_pickup",
+   "rows": 1575,
+   "pct_of_total": 0.004
+  },
+  {
+   "metric": "total_rows",
+   "rows": 41169720,
+   "pct_of_total": 100.0
+  },
+  {
+   "metric": "valid_rows",
+   "rows": 39176672,
+   "pct_of_total": 95.159
+  },
+  {
+   "metric": "rejected_rows",
+   "rows": 1993048,
+   "pct_of_total": 4.841
+  },
+  {
+   "metric": "duplicates_removed",
+   "rows": 3,
+   "pct_of_total": 0.0
+  },
+  {
+   "metric": "clean_rows",
+   "rows": 39176669,
+   "pct_of_total": 95.159
+  }
+ ],
+ "sizes": {
+  "lake": {
+   "_checkpoints": [
+    514,
+    1735065
+   ],
+   "bronze": [
+    1014,
+    2700200852
+   ],
+   "gold/borough_monthly": [
+    2,
+    2691
+   ],
+   "gold/daily_summary": [
+    2,
+    13091
+   ],
+   "gold/distance_buckets": [
+    2,
+    2008
+   ],
+   "gold/fare_components": [
+    2,
+    2941
+   ],
+   "gold/hourly_demand": [
+    2,
+    4414
+   ],
+   "gold/live_kpi": [
+    2,
+    1880
+   ],
+   "gold/live_minutely": [
+    2,
+    2579
+   ],
+   "gold/live_zone": [
+    2,
+    2467
+   ],
+   "gold/ml_anomalies": [
+    1,
+    15216
+   ],
+   "gold/ml_anomaly_hourly": [
+    1,
+    1155
+   ],
+   "gold/ml_anomaly_reason": [
+    1,
+    577
+   ],
+   "gold/ml_anomaly_zone": [
+    1,
+    1217
+   ],
+   "gold/ml_drift": [
+    1,
+    1481
+   ],
+   "gold/ml_fare_eval": [
+    1,
+    56301
+   ],
+   "gold/ml_forecast": [
+    1,
+    11828
+   ],
+   "gold/ml_holiday_effect": [
+    1,
+    1929
+   ],
+   "gold/ml_importance": [
+    1,
+    1399
+   ],
+   "gold/ml_metrics": [
+    1,
+    6572
+   ],
+   "gold/ml_price_index": [
+    1,
+    2755
+   ],
+   "gold/ml_retrain_log": [
+    1,
+    4054
+   ],
+   "gold/ml_trend": [
+    1,
+    1471
+   ],
+   "gold/passenger_mix": [
+    2,
+    1430
+   ],
+   "gold/payment_monthly": [
+    2,
+    2630
+   ],
+   "gold/pipeline_counts": [
+    2,
+    1240
+   ],
+   "gold/ratecode_summary": [
+    2,
+    1851
+   ],
+   "gold/speed_hourly": [
+    2,
+    2053
+   ],
+   "gold/top_routes": [
+    2,
+    5431
+   ],
+   "gold/zone_revenue": [
+    2,
+    10728
+   ],
+   "ml_state": [
+    10,
+    16862
+   ],
+   "silver": [
+    624,
+    1243290862
+   ]
+  },
+  "data": {
+   "taxi_zone_lookup.csv": [
+    1,
+    12331
+   ],
+   "yellow_tripdata_2024-01.parquet": [
+    1,
+    49961641
+   ],
+   "yellow_tripdata_2024-02.parquet": [
+    1,
+    50349284
+   ],
+   "yellow_tripdata_2024-03.parquet": [
+    1,
+    60078280
+   ],
+   "yellow_tripdata_2024-04.parquet": [
+    1,
+    59133625
+   ],
+   "yellow_tripdata_2024-05.parquet": [
+    1,
+    62553128
+   ],
+   "yellow_tripdata_2024-06.parquet": [
+    1,
+    59859922
+   ],
+   "yellow_tripdata_2024-07.parquet": [
+    1,
+    52299432
+   ],
+   "yellow_tripdata_2024-08.parquet": [
+    1,
+    51067350
+   ],
+   "yellow_tripdata_2024-09.parquet": [
+    1,
+    61170186
+   ],
+   "yellow_tripdata_2024-10.parquet": [
+    1,
+    64346071
+   ],
+   "yellow_tripdata_2024-11.parquet": [
+    1,
+    60658709
+   ],
+   "yellow_tripdata_2024-12.parquet": [
+    1,
+    61524085
+   ]
+  },
+  "mlflow": {
+   "artifacts": [
+    499,
+    104032707
+   ]
+  }
+ },
+ "daily_summary": [
+  {
+   "trips": 39176669.0,
+   "revenue": 1121496091.03,
+   "avg_total": 28.62663211693674,
+   "avg_fare": 19.786168506567012
+  }
+ ],
+ "ml_metrics": [
+  {
+   "task": "anomaly",
+   "model": "isolation_forest",
+   "metric": "flag_rate_pct",
+   "value": "1.65244161890221",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "anomaly",
+   "model": "isolation_forest",
+   "metric": "injected_auc",
+   "value": "0.9660508421052632",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "anomaly",
+   "model": "isolation_forest",
+   "metric": "injected_false_flag_rate",
+   "value": "0.015105263157894736",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "anomaly",
+   "model": "isolation_forest",
+   "metric": "injected_recall",
+   "value": "0.222",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "baseline_linear_distance",
+   "metric": "mae",
+   "value": "3.8498202231460326",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "baseline_linear_distance",
+   "metric": "mape_pct",
+   "value": "24.785854245046266",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "baseline_linear_distance",
+   "metric": "r2",
+   "value": "0.8539401487203644",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "baseline_linear_distance",
+   "metric": "rmse",
+   "value": "6.491873570783624",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "baseline_linear_distance",
+   "metric": "wape_pct",
+   "value": "19.413043660971972",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "gbm_fare_regressor",
+   "metric": "mae",
+   "value": "2.7684768165913636",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "gbm_fare_regressor",
+   "metric": "mape_pct",
+   "value": "17.60757247406219",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "gbm_fare_regressor",
+   "metric": "r2",
+   "value": "0.9308947028667776",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "gbm_fare_regressor",
+   "metric": "rmse",
+   "value": "4.465399255464179",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "fare",
+   "model": "gbm_fare_regressor",
+   "metric": "wape_pct",
+   "value": "13.960278194745765",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_mean_same_hour_4_weeks",
+   "metric": "mae",
+   "value": "1310.0669642857142",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_mean_same_hour_4_weeks",
+   "metric": "mape_pct",
+   "value": "51.718925233534804",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_mean_same_hour_4_weeks",
+   "metric": "r2",
+   "value": "0.47799074006114817",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_mean_same_hour_4_weeks",
+   "metric": "rmse",
+   "value": "1825.8571087430744",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_mean_same_hour_4_weeks",
+   "metric": "wape_ex_holiday_pct",
+   "value": "20.822529146694123",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_mean_same_hour_4_weeks",
+   "metric": "wape_pct",
+   "value": "33.66799982561088",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_same_hour_last_week",
+   "metric": "mae",
+   "value": "1405.032738095238",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_same_hour_last_week",
+   "metric": "mape_pct",
+   "value": "53.98119625437617",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_same_hour_last_week",
+   "metric": "r2",
+   "value": "0.3884633693512791",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_same_hour_last_week",
+   "metric": "rmse",
+   "value": "1976.2365229503419",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_same_hour_last_week",
+   "metric": "wape_ex_holiday_pct",
+   "value": "25.109991348929967",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "baseline_same_hour_last_week",
+   "metric": "wape_pct",
+   "value": "36.10856793641834",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "gbm_hourly_forecaster",
+   "metric": "mae",
+   "value": "922.5017028183723",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "gbm_hourly_forecaster",
+   "metric": "mape_pct",
+   "value": "41.45281625748683",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "gbm_hourly_forecaster",
+   "metric": "r2",
+   "value": "0.7642471048491773",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "gbm_hourly_forecaster",
+   "metric": "rmse",
+   "value": "1227.0328805601598",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "gbm_hourly_forecaster",
+   "metric": "wape_ex_holiday_pct",
+   "value": "15.825283293894374",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "forecast",
+   "model": "gbm_hourly_forecaster",
+   "metric": "wape_pct",
+   "value": "23.707785950124183",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "serving",
+   "model": "trip_estimator_serving",
+   "metric": "fare_mae",
+   "value": "2.7692481",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "serving",
+   "model": "trip_estimator_serving",
+   "metric": "tip_mae",
+   "value": "7.447123379947728",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "baseline_mean_tip_pct",
+   "metric": "mae",
+   "value": "8.164319610212901",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "baseline_mean_tip_pct",
+   "metric": "mape_pct",
+   "value": "133.2859945332787",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "baseline_mean_tip_pct",
+   "metric": "r2",
+   "value": "-0.0012011370000652999",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "baseline_mean_tip_pct",
+   "metric": "rmse",
+   "value": "11.37434596355093",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "baseline_mean_tip_pct",
+   "metric": "wape_pct",
+   "value": "32.7150280216312",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "gbm_tip_regressor",
+   "metric": "mae",
+   "value": "6.994785362290867",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "gbm_tip_regressor",
+   "metric": "mape_pct",
+   "value": "116.06823839032818",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "gbm_tip_regressor",
+   "metric": "r2",
+   "value": "0.24691197633414974",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "gbm_tip_regressor",
+   "metric": "rmse",
+   "value": "9.86480800465808",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  },
+  {
+   "task": "tip",
+   "model": "gbm_tip_regressor",
+   "metric": "wape_pct",
+   "value": "28.02861843458308",
+   "decision": "promoted",
+   "trained_at": "2026-12-18 08:51:17"
+  }
+ ]
+}

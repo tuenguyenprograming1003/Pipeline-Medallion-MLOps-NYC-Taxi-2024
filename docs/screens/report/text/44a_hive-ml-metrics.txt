@@ -1,0 +1,34 @@
++-----------+----------------------------------+---------------------------+------------+-----------+
+|   task    |              model               |          metric           |   value    | decision  |
++-----------+----------------------------------+---------------------------+------------+-----------+
+| anomaly   | isolation_forest                 | flag_rate_pct             | 1.6524     | promoted  |
+| anomaly   | isolation_forest                 | injected_auc              | 0.9661     | promoted  |
+| anomaly   | isolation_forest                 | injected_false_flag_rate  | 0.0151     | promoted  |
+| anomaly   | isolation_forest                 | injected_recall           | 0.222      | promoted  |
+| fare      | baseline_linear_distance         | mae                       | 3.8498     | promoted  |
+| fare      | baseline_linear_distance         | mape_pct                  | 24.7859    | promoted  |
+| fare      | baseline_linear_distance         | r2                        | 0.8539     | promoted  |
+| fare      | baseline_linear_distance         | rmse                      | 6.4919     | promoted  |
+| fare      | baseline_linear_distance         | wape_pct                  | 19.413     | promoted  |
+| fare      | gbm_fare_regressor               | mae                       | 2.7685     | promoted  |
+| fare      | gbm_fare_regressor               | mape_pct                  | 17.6076    | promoted  |
+| fare      | gbm_fare_regressor               | r2                        | 0.9309     | promoted  |
+| fare      | gbm_fare_regressor               | rmse                      | 4.4654     | promoted  |
+| fare      | gbm_fare_regressor               | wape_pct                  | 13.9603    | promoted  |
+| forecast  | baseline_mean_same_hour_4_weeks  | mae                       | 1310.067   | promoted  |
+| forecast  | baseline_mean_same_hour_4_weeks  | mape_pct                  | 51.7189    | promoted  |
+| forecast  | baseline_mean_same_hour_4_weeks  | r2                        | 0.478      | promoted  |
+| forecast  | baseline_mean_same_hour_4_weeks  | rmse                      | 1825.8571  | promoted  |
+| forecast  | baseline_mean_same_hour_4_weeks  | wape_ex_holiday_pct       | 20.8225    | promoted  |
+| forecast  | baseline_mean_same_hour_4_weeks  | wape_pct                  | 33.668     | promoted  |
+| forecast  | baseline_same_hour_last_week     | mae                       | 1405.0327  | promoted  |
+| forecast  | baseline_same_hour_last_week     | mape_pct                  | 53.9812    | promoted  |
+| forecast  | baseline_same_hour_last_week     | r2                        | 0.3885     | promoted  |
+| forecast  | baseline_same_hour_last_week     | rmse                      | 1976.2365  | promoted  |
+| forecast  | baseline_same_hour_last_week     | wape_ex_holiday_pct       | 25.11      | promoted  |
+| forecast  | baseline_same_hour_last_week     | wape_pct                  | 36.1086    | promoted  |
+| forecast  | gbm_hourly_forecaster            | mae                       | 922.5017   | promoted  |
+| forecast  | gbm_hourly_forecaster            | mape_pct                  | 41.4528    | promoted  |
+| forecast  | gbm_hourly_forecaster            | r2                        | 0.7642     | promoted  |
+| forecast  | gbm_hourly_forecaster            | rmse                      | 1227.0329  | promoted  |
++-----------+----------------------------------+---------------------------+------------+-----------+

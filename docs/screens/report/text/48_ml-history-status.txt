@@ -1,0 +1,32 @@
+       retrain_id                 started_at  status trigger          data_until  new_rows decision_forecast decision_fare decision_tip decision_anomaly decision_estimator  champion_version_estimator                                                                                                                      note
+rt-20261218080132 2026-12-18 08:01:32.028694 skipped  manual 2024-12-31 23:59:58         0           skipped       skipped      skipped          skipped            skipped                           2                                                                                               BỎ QUA: chưa có dữ liệu mới
+rt-20261218080201 2026-12-18 08:02:01.422299      ok  manual 2026-12-16 17:56:19     51820             error         error        error            error              error                           2 dự báo số chuyến chỉ dùng Silver lô (live là phát lại mô phỏng, không phản ánh nhu cầu thật); DRIFT cảnh báo: pickup_hour
+rt-20261218080545 2026-12-18 08:05:45.809957      ok  manual 2026-12-16 17:56:19         0          rejected      promoted     promoted         promoted           rejected                           2 dự báo số chuyến chỉ dùng Silver lô (live là phát lại mô phỏng, không phản ánh nhu cầu thật); DRIFT cảnh báo: pickup_hour
+rt-20261218080925 2026-12-18 08:09:25.979458      ok  manual 2026-12-16 17:56:19         0          promoted      promoted     promoted         promoted           promoted                           7 dự báo số chuyến chỉ dùng Silver lô (live là phát lại mô phỏng, không phản ánh nhu cầu thật); DRIFT cảnh báo: pickup_hour
+rt-20261218081429 2026-12-18 08:14:29.019669      ok  manual 2026-12-16 17:56:19         0          rejected      rejected     rejected         rejected           rejected                           7                              dự báo số chuyến chỉ dùng Silver lô (live là phát lại mô phỏng, không phản ánh nhu cầu thật)
+rt-20261218081732 2026-12-18 08:17:32.591793      ok  manual 2026-12-16 17:56:19         0          promoted      promoted     promoted         promoted           promoted                           9                              dự báo số chuyến chỉ dùng Silver lô (live là phát lại mô phỏng, không phản ánh nhu cầu thật)
+rt-20261218082909 2026-12-18 08:29:09.362360      ok  manual 2026-12-18 08:28:39     50746          rejected      rejected     rejected         rejected           rejected                           9                              dự báo số chuyến chỉ dùng Silver lô (live là phát lại mô phỏng, không phản ánh nhu cầu thật)
+rt-20261218084115 2026-12-18 08:41:15.311615 skipped catchup 2026-12-18 08:28:39         0           skipped       skipped      skipped          skipped            skipped                           9                                                                                               BỎ QUA: chưa có dữ liệu mới
+rt-20261218084151 2026-12-18 08:41:51.817945      ok  manual 2024-12-31 23:59:58   -102566          promoted      promoted     promoted         promoted           promoted                          11                                                                                                                          
+
+$ ./run.sh status
+NAME              IMAGE                                                                     COMMAND                  SERVICE        CREATED             STATUS                       PORTS
+dashboard         nyc-taxi-minio-dashboard                                                  "streamlit run app.p…"   dashboard      53 minutes ago      Up 53 minutes                0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+kafka             apache/kafka:3.8.0                                                        "/__cacert_entrypoin…"   kafka          2 days ago          Up 2 hours (healthy)         0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+minio             pgsty/minio:latest                                                        "/usr/bin/docker-ent…"   minio          2 days ago          Up 2 hours                   0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+ml-scheduler      nyc-taxi-ml:1                                                             "python scheduler.py"    ml-scheduler   24 minutes ago      Up 24 minutes                
+ml-serve          sha256:fb478166a47b87248efaf6afa20cb454967d676cf77d45745c4e219710d7d9a6   "python serve.py"        ml-serve       About an hour ago   Up About an hour (healthy)   0.0.0.0:5001->5001/tcp, [::]:5001->5001/tcp
+mlflow            nyc-taxi-ml:1                                                             "mlflow server --hos…"   mlflow         24 minutes ago      Up 24 minutes (healthy)      0.0.0.0:5050->5000/tcp, [::]:5050->5000/tcp
+mlflow-postgres   postgres:16-alpine                                                        "docker-entrypoint.s…"   postgres       2 hours ago         Up 2 hours (healthy)         5432/tcp
+spark-master      nyc-taxi-spark:3.5.3                                                      "/opt/entrypoint.sh …"   spark-master   2 days ago          Up 2 hours                   0.0.0.0:4040->4040/tcp, [::]:4040->4040/tcp, 0.0.0.0:7077-7079->7077-7079/tcp, [::]:7077-7079->7077-7079/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+spark-thrift      nyc-taxi-spark:3.5.3                                                      "/opt/entrypoint.sh …"   spark-thrift   2 days ago          Up 2 hours (healthy)         0.0.0.0:10000->10000/tcp, [::]:10000->10000/tcp
+
+01_up,18
+02_upload_data,1
+03_produce,47
+04_bronze_stream,143
+05_bronze_batch,440
+06_silver,1224
+07_gold,182
+08_report,28
+09_register_hive,3

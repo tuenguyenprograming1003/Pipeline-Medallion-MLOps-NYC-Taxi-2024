@@ -1,0 +1,23 @@
+test_christmas_2024 (test_calendar.TestCalendar.test_christmas_2024) ... ok
+test_christmas_eve_flag (test_calendar.TestCalendar.test_christmas_eve_flag) ... ok
+test_distance_features (test_calendar.TestCalendar.test_distance_features) ... ok
+test_floating_rules (test_calendar.TestCalendar.test_floating_rules) ... ok
+test_july4_2024 (test_calendar.TestCalendar.test_july4_2024) ... ok
+test_labor_day_2024 (test_calendar.TestCalendar.test_labor_day_2024) ... ok
+test_lunar_new_year_2024 (test_calendar.TestCalendar.test_lunar_new_year_2024) ... ok
+test_observed_when_weekend (test_calendar.TestCalendar.test_observed_when_weekend) ... ok
+test_plain_day_has_no_flags (test_calendar.TestCalendar.test_plain_day_has_no_flags) ... ok
+test_row_matches_frame (test_calendar.TestCalendar.test_row_matches_frame) ... ok
+test_thanksgiving_2024 (test_calendar.TestCalendar.test_thanksgiving_2024) ... ok
+test_estimator_matches_calendar_module (test_calendar.TestEstimatorCalendar.test_estimator_matches_calendar_module) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.389s
+
+OK
+
+$ python scheduler.py --dry-run
+Múi giờ Asia/Ho_Chi_Minh; bây giờ 2026-12-18 16:16
+Lần chạy lịch kế tiếp: 2026-12-20 02:00 (Chủ nhật 02:00)
+Lần huấn luyện cuối (last_run.json): 2026-12-18 15:51
+Bù lịch sau: 7 ngày kể từ lần cuối. Hiện tại: chưa đến hạn

@@ -1,0 +1,36 @@
+name: nyc-taxi-worker
+
+# Chạy trên MỖI máy worker:  docker compose -f docker-compose.worker.yml --env-file .env.worker up -d --build
+# Mỗi worker có WORKER_ID riêng (1, 2, 3) và tên spark-worker-<ID>.
+services:
+  spark-worker:
+    build: ./spark
+    image: nyc-taxi-spark:3.5.3
+    user: root
+    restart: unless-stopped
+    container_name: spark-worker-${WORKER_ID}
+    hostname: spark-worker-${WORKER_ID}
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+      - --host
+      - spark-worker-${WORKER_ID}
+      - --port
+      - "7078"
+      - --cores
+      - "${WORKER_CORES:-2}"
+      - --memory
+      - ${WORKER_MEMORY:-3g}
+      - --webui-port
+      - "8081"
+    extra_hosts:
+      - "spark-master:${MASTER_IP}"
+      - "minio:${MASTER_IP}"
+      - "kafka:${MASTER_IP}"
+      - "${PEER1_NAME}:${PEER1_IP}"
+      - "${PEER2_NAME}:${PEER2_IP}"
+    ports:
+      - "7078:7078"   # master gọi vào worker
+      - "7080:7080"   # block manager của executor (driver và executor khác kết nối vào)
+      - "8081:8081"   # Worker UI

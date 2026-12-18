@@ -1,0 +1,16 @@
+== offset taxi.trips.raw ==
+taxi.trips.raw:0:887118
+taxi.trips.raw:1:1038544
+taxi.trips.raw:2:1038962
+== offset taxi.trips.live ==
+taxi.trips.live:0:117252
+taxi.trips.live:1:115968
+taxi.trips.live:2:110580
+Topic: taxi.trips.raw	TopicId: NoZ13h9MTduMRN3SGZTJFw	PartitionCount: 3	ReplicationFactor: 1	Configs: segment.bytes=268435456
+	Topic: taxi.trips.raw	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: taxi.trips.raw	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: taxi.trips.raw	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: taxi.trips.live	TopicId: ZV5nS2G-Tse1FKg-EmcY1g	PartitionCount: 3	ReplicationFactor: 1	Configs: segment.bytes=268435456
+	Topic: taxi.trips.live	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: taxi.trips.live	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: taxi.trips.live	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 

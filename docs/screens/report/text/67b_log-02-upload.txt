@@ -1,0 +1,3 @@
+ Container minio Running 
+ Container nyc-taxi-minio-uploader-run-629f2a44a7e4 Creating 
+ Container nyc-taxi-minio-uploader-run-629f2a44a7e4 Created 

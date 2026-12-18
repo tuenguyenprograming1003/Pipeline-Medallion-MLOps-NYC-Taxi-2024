@@ -1,0 +1,15 @@
+  dashboard:
+    build: ./dashboard
+    container_name: dashboard
+    restart: unless-stopped
+    environment:
+      LAKE_URI: s3://lake
+      S3_ENDPOINT: minio:9000
+      S3_KEY: ${MINIO_USER:-minioadmin}
+      S3_SECRET: ${MINIO_PASSWORD:-********}
+      ML_SERVE_URL: http://ml-serve:5001
+      MLFLOW_URL: http://localhost:${MLFLOW_HOST_PORT:-5050}
+    ports:
+      - "8501:8501"
+
+  # ---------- MLflow: metadata trong Postgres, artifact trong MinIO (bucket mlflow) ----------

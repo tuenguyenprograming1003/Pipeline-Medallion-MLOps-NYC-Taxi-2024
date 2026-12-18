@@ -1,0 +1,28 @@
+== BRONZE trips_kafka (3 dòng, cột value cắt ngắn) ==
+                                                                    value           topic  partition  offset                kafka_ts               ingest_ts ingest_date source
+0  {"VendorID":1,"tpep_pickup_datetime":"2024-01-01T00:17:06","tpep_dropo  taxi.trips.raw          0       0 2026-12-16 07:08:17.081 2026-12-16 07:09:01.577  2026-12-16  kafka
+1  {"VendorID":2,"tpep_pickup_datetime":"2024-01-01T00:49:44","tpep_dropo  taxi.trips.raw          0       1 2026-12-16 07:08:17.081 2026-12-16 07:09:01.577  2026-12-16  kafka
+2  {"VendorID":2,"tpep_pickup_datetime":"2024-01-01T00:35:22","tpep_dropo  taxi.trips.raw          0       2 2026-12-16 07:08:17.081 2026-12-16 07:09:01.577  2026-12-16  kafka
+
+== SILVER trips_clean (5 dòng) ==
+   vendor_id           pickup_ts          dropoff_ts  passenger_count  trip_distance  rate_code_id store_and_fwd_flag  pu_location_id  do_location_id  payment_type  fare_amount  extra  mta_tax  tip_amount  tolls_amount  improvement_surcharge  total_amount  congestion_surcharge  airport_fee src_month source  trip_minutes pickup_date  pickup_hour  pickup_dow  tip_pct pickup_month
+0          1 2024-01-31 16:30:10 2024-01-31 18:12:23                1            0.1            99                  N              42             219             1         52.5    0.0      0.5        0.00           0.0                    1.0         54.00                   0.0          0.0        01  kafka        102.22  2024-01-31           16           4     0.00      2024-01
+1          2 2024-01-10 10:32:58 2024-01-10 10:46:44                1            2.0             1                  N             113             161             1         14.2    0.0      0.5        1.00           0.0                    1.0         19.20                   2.5          0.0        01  kafka         13.77  2024-01-10           10           4     7.04      2024-01
+2          1 2024-01-06 17:22:14 2024-01-06 17:27:11                1            0.1             1                  N              48              48             1          5.8    2.5      0.5        1.95           0.0                    1.0         11.75                   2.5          0.0        01  kafka          4.95  2024-01-06           17           7    33.62      2024-01
+3          2 2024-01-19 19:01:43 2024-01-19 19:20:02                1            2.0             1                  N             113             230             1         17.0    2.5      0.5        0.00           0.0                    1.0         23.50                   2.5          0.0        01  kafka         18.32  2024-01-19           19           6     0.00      2024-01
+4          1 2024-01-09 04:42:00 2024-01-09 04:45:54                1            0.1            99                  N              74              75             1         20.5    0.0      0.5        0.00           0.0                    1.0         22.00                   0.0          0.0        01  kafka          3.90  2024-01-09            4           3     0.00      2024-01
+
+== GOLD daily_summary (5 dòng) ==
+   trip_date  trips     revenue  avg_fare  avg_distance_mi  avg_trip_minutes  avg_tip_pct
+0 2024-01-01  74384  2301178.68     22.16             4.30             15.21        24.91
+1 2024-01-02  71998  2221149.47     21.32             4.20             16.10        25.12
+2 2024-01-03  78855  2304819.49     20.05             3.83             15.90        25.38
+3 2024-01-04  98722  2740368.40     18.74             3.37             15.43        25.52
+4 2024-01-05  98668  2662399.83     18.14             3.25             14.78        25.68
+
+== Số dòng từng lớp ==
+bronze/trips_kafka                2,964,624
+bronze/trips_batch               38,205,096
+silver/trips_clean               39,176,669
+silver/trips_live_clean             151,965
+gold/daily_summary                      366

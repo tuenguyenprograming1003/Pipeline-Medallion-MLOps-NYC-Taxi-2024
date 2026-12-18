@@ -1,0 +1,57 @@
+== s3://lake/ ==
+                           PRE _checkpoints/
+                           PRE bronze/
+                           PRE gold/
+                           PRE ml_state/
+                           PRE silver/
+== s3://lake/bronze/ ==
+                           PRE trips_batch/
+                           PRE trips_kafka/
+                           PRE trips_live/
+== s3://lake/silver/ ==
+                           PRE dim_zone/
+                           PRE dq_summary/
+                           PRE trips_clean/
+                           PRE trips_live_clean/
+                           PRE trips_live_rejected/
+                           PRE trips_rejected/
+== s3://lake/gold/ ==
+                           PRE borough_monthly/
+                           PRE daily_summary/
+                           PRE distance_buckets/
+                           PRE fare_components/
+                           PRE hourly_demand/
+                           PRE live_kpi/
+                           PRE live_minutely/
+                           PRE live_zone/
+                           PRE ml_anomalies/
+                           PRE ml_anomaly_hourly/
+                           PRE ml_anomaly_reason/
+                           PRE ml_anomaly_zone/
+                           PRE ml_drift/
+                           PRE ml_fare_eval/
+                           PRE ml_forecast/
+                           PRE ml_holiday_effect/
+                           PRE ml_importance/
+                           PRE ml_metrics/
+                           PRE ml_price_index/
+                           PRE ml_retrain_log/
+                           PRE ml_trend/
+                           PRE passenger_mix/
+                           PRE payment_monthly/
+                           PRE pipeline_counts/
+                           PRE ratecode_summary/
+                           PRE speed_hourly/
+                           PRE top_routes/
+                           PRE zone_revenue/
+== s3://lake/ml_state/ ==
+                           PRE checkpoints/
+2026-12-18 08:51:18        347 last_run.json
+2026-12-18 09:15:47        278 scheduler_heartbeat.json
+2026-12-18 08:41:11         88 scheduler_state.json
+== s3://mlflow/ ==
+                           PRE artifacts/
+== s3://lake/ (tổng) ==
+
+Total Objects: 1530
+   Total Size: 3925481946

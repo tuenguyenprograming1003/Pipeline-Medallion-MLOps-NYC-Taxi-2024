@@ -1,0 +1,4 @@
+=== rt-20261218084115 | trigger=catchup | include_live=True | min_gain=0.005 ===
+Dữ liệu: 39,279,235 dòng, mới nhất 2026-12-18 08:28:39 (include_live=True); lần trước: 39,279,235 dòng, đến 2026-12-18 08:28:39; dòng mới: 0
+BỎ QUA: chưa có dữ liệu mới
+  [gold] ml_retrain_log: 8 dòng

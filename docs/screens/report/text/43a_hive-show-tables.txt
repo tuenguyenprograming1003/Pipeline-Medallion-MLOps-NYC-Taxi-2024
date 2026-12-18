@@ -1,0 +1,30 @@
++------------+--------------------+--------------+
+| namespace  |     tableName      | isTemporary  |
++------------+--------------------+--------------+
+| nyc        | borough_monthly    | false        |
+| nyc        | daily_summary      | false        |
+| nyc        | distance_buckets   | false        |
+| nyc        | dq_summary         | false        |
+| nyc        | fare_components    | false        |
+| nyc        | hourly_demand      | false        |
+| nyc        | ml_anomalies       | false        |
+| nyc        | ml_anomaly_hourly  | false        |
+| nyc        | ml_anomaly_reason  | false        |
+| nyc        | ml_anomaly_zone    | false        |
+| nyc        | ml_drift           | false        |
+| nyc        | ml_fare_eval       | false        |
+| nyc        | ml_forecast        | false        |
+| nyc        | ml_holiday_effect  | false        |
+| nyc        | ml_importance      | false        |
+| nyc        | ml_metrics         | false        |
+| nyc        | ml_price_index     | false        |
+| nyc        | ml_retrain_log     | false        |
+| nyc        | ml_trend           | false        |
+| nyc        | passenger_mix      | false        |
+| nyc        | payment_monthly    | false        |
+| nyc        | pipeline_counts    | false        |
+| nyc        | ratecode_summary   | false        |
+| nyc        | speed_hourly       | false        |
+| nyc        | top_routes         | false        |
+| nyc        | zone_revenue       | false        |
++------------+--------------------+--------------+

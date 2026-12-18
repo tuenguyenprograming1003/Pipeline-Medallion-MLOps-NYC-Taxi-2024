@@ -1,0 +1,56 @@
+
+def champion_version(client):
+    return int(client.get_model_version_by_alias(MODEL, ALIAS).version)
+
+
+def reload_if_changed(client, first=False):
+    v = champion_version(client)
+    if v == STATE["version"]:
+        return False
+    m = mlflow.pyfunc.load_model(f"models:/{MODEL}/{v}")  # nạp xong mới đổi con trỏ
+    with LOCK:
+        STATE.update(model=m, version=v, loaded_at=datetime.now(timezone.utc).isoformat())
+    log(f"đã nạp {MODEL} v{v} ({ALIAS})")
+    return True
+
+
+def watcher():
+    client = MlflowClient()
+    first = True
+    while True:
+        try:
+            reload_if_changed(client)
+        except Exception as e:  # noqa: BLE001
+            log(f"nạp mô hình lỗi, giữ bản hiện tại (v{STATE['version']}): {type(e).__name__}: {str(e)[:200]}")
+        time.sleep(5 if STATE["model"] is None else POLL)
+
+
+def to_frame(body):
+    if "dataframe_split" in body:
+        s = body["dataframe_split"]
+        df = pd.DataFrame(s["data"], columns=s["columns"])
+    elif "dataframe_records" in body:
+        df = pd.DataFrame(body["dataframe_records"])
+    elif "instances" in body:
+        df = pd.DataFrame(body["instances"])
+    else:
+        raise ValueError("cần dataframe_split hoặc dataframe_records")
+    if "pickup_date" in df and "pickup_dow" not in df:  # tương thích champion cũ (đầu vào pickup_dow, 1 = Chủ nhật)
+        dates = pd.to_datetime(df["pickup_date"].astype(str))
+        df["pickup_dow"] = ((dates.dt.dayofweek.values + 1) % 7) + 1
+    return df
+
+
+class H(BaseHTTPRequestHandler):
+    def _send(self, code, obj, ctype="application/json"):
+        data = obj if isinstance(obj, bytes) else json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if self.path in ("/ping", "/health"):
+            self._send(200 if STATE["model"] is not None else 503, b"\n", "text/plain")
+        elif self.path == "/version":

@@ -1,0 +1,58 @@
+model                      ver  alias                               chỉ số chính của run nguồn
+taxi-anomaly-detector        1  -                                   flag_rate_pct=1.4387, injected_auc=0.9551, injected_recall=0.1974
+taxi-anomaly-detector        2  -                                   flag_rate_pct=1.2133, injected_auc=0.9627, injected_recall=0.173
+taxi-anomaly-detector        3  -                                   flag_rate_pct=1.2133, injected_auc=0.9627, injected_recall=0.173
+taxi-anomaly-detector        4  -                                   flag_rate_pct=1.2133, injected_auc=0.9627, injected_recall=0.173
+taxi-anomaly-detector        5  -                                   flag_rate_pct=1.2133, injected_auc=0.9627, injected_recall=0.173
+taxi-anomaly-detector        6  -                                   flag_rate_pct=0.9958, injected_auc=0.9806, injected_recall=0.187
+taxi-anomaly-detector        7  -                                   flag_rate_pct=0.9958, injected_auc=0.9806, injected_recall=0.187
+taxi-anomaly-detector        8  -                                   flag_rate_pct=0.9958, injected_auc=0.9806, injected_recall=0.187
+taxi-anomaly-detector        9  -                                   flag_rate_pct=0.9958, injected_auc=0.9806, injected_recall=0.187
+taxi-anomaly-detector       10  previous                            flag_rate_pct=0.9958, injected_auc=0.9806, injected_recall=0.187
+taxi-anomaly-detector       11  rejected-20261218                   flag_rate_pct=0.9321, injected_auc=0.9803, injected_recall=0.188
+taxi-anomaly-detector       12  champion                            flag_rate_pct=1.6524, injected_auc=0.9661, injected_recall=0.222
+taxi-demand-forecaster       1  -                                   mae=768.282, r2=0.8418, wape_pct=16.2319
+taxi-demand-forecaster       2  -                                   mae=733.1828, r2=0.8606, wape_pct=15.4904, wape_ex_holiday_pct=13.0002
+taxi-demand-forecaster       3  -                                   mae=733.1828, r2=0.8606, wape_pct=15.4904, wape_ex_holiday_pct=13.0002
+taxi-demand-forecaster       4  -                                   mae=733.1828, r2=0.8606, wape_pct=15.4904, wape_ex_holiday_pct=13.0002
+taxi-demand-forecaster       5  -                                   mae=678.3649, r2=0.8836, wape_pct=14.3322, wape_ex_holiday_pct=11.5487
+taxi-demand-forecaster       6  -                                   mae=922.5017, r2=0.7642, wape_pct=23.7078, wape_ex_holiday_pct=15.8253
+taxi-demand-forecaster       7  -                                   mae=922.5017, r2=0.7642, wape_pct=23.7078, wape_ex_holiday_pct=15.8253
+taxi-demand-forecaster       8  -                                   mae=922.5017, r2=0.7642, wape_pct=23.7078, wape_ex_holiday_pct=15.8253
+taxi-demand-forecaster       9  -                                   mae=922.5017, r2=0.7642, wape_pct=23.7078, wape_ex_holiday_pct=15.8253
+taxi-demand-forecaster      10  previous                            mae=922.5017, r2=0.7642, wape_pct=23.7078, wape_ex_holiday_pct=15.8253
+taxi-demand-forecaster      11  rejected-20261218                   mae=922.5017, r2=0.7642, wape_pct=23.7078, wape_ex_holiday_pct=15.8253
+taxi-demand-forecaster      12  champion                            mae=922.5017, r2=0.7642, wape_pct=23.7078, wape_ex_holiday_pct=15.8253
+taxi-fare-regressor          1  -                                   mae=2.5238, r2=0.9339, wape_pct=12.5932
+taxi-fare-regressor          2  -                                   mae=2.4382, r2=0.9361, wape_pct=12.2107
+taxi-fare-regressor          3  -                                   mae=2.4382, r2=0.9361, wape_pct=12.2107
+taxi-fare-regressor          4  -                                   mae=2.4878, r2=0.9328, wape_pct=12.4592
+taxi-fare-regressor          5  -                                   mae=4.4912, r2=0.9013, wape_pct=21.9484
+taxi-fare-regressor          6  -                                   mae=4.4912, r2=0.9013, wape_pct=21.9484
+taxi-fare-regressor          7  -                                   mae=4.4912, r2=0.9013, wape_pct=21.9484
+taxi-fare-regressor          8  -                                   mae=4.4912, r2=0.9013, wape_pct=21.9484
+taxi-fare-regressor          9  previous                            mae=4.4912, r2=0.9013, wape_pct=21.9484
+taxi-fare-regressor         10  rejected-20261218                   mae=3.4591, r2=0.9215, wape_pct=17.5033
+taxi-fare-regressor         11  champion                            mae=2.7685, r2=0.9309, wape_pct=13.9603
+taxi-tip-regressor           1  -                                   mae=6.9466, r2=0.2179, wape_pct=28.4712
+taxi-tip-regressor           2  -                                   mae=6.8255, r2=0.2378, wape_pct=27.8605
+taxi-tip-regressor           3  -                                   mae=6.8255, r2=0.2378, wape_pct=27.8605
+taxi-tip-regressor           4  -                                   mae=6.8777, r2=0.236, wape_pct=28.0736
+taxi-tip-regressor           5  -                                   mae=6.2337, r2=0.2313, wape_pct=26.1015
+taxi-tip-regressor           6  -                                   mae=6.2337, r2=0.2313, wape_pct=26.1015
+taxi-tip-regressor           7  -                                   mae=6.2337, r2=0.2313, wape_pct=26.1015
+taxi-tip-regressor           8  -                                   mae=6.2337, r2=0.2313, wape_pct=26.1015
+taxi-tip-regressor           9  previous                            mae=6.2337, r2=0.2313, wape_pct=26.1015
+taxi-tip-regressor          10  rejected-20261218                   mae=6.6785, r2=0.2376, wape_pct=28.4547
+taxi-tip-regressor          11  champion                            mae=6.9948, r2=0.2469, wape_pct=28.0286
+taxi-trip-estimator          1  -                                   fare_mae=2.5238, tip_mae=6.9466
+taxi-trip-estimator          2  -                                   fare_mae=2.4382, tip_mae=6.8255
+taxi-trip-estimator          3  -                                   fare_mae=2.4382, tip_mae=6.8255
+taxi-trip-estimator          4  -                                   trend_slope_per_day=-0.0, trend_monthly_pct=-0.0506, trend_n_weeks=35.0
+taxi-trip-estimator          5  -                                   trend_slope_per_day=-0.0, trend_monthly_pct=-0.0675, trend_n_weeks=40.0
+taxi-trip-estimator          6  -                                   trend_slope_per_day=-0.0, trend_monthly_pct=-0.0675, trend_n_weeks=40.0
+taxi-trip-estimator          7  -                                   trend_slope_per_day=-0.0, trend_monthly_pct=-0.0675, trend_n_weeks=40.0
+taxi-trip-estimator          8  -                                   trend_slope_per_day=-0.0, trend_monthly_pct=-0.0675, trend_n_weeks=40.0
+taxi-trip-estimator          9  previous                            trend_slope_per_day=-0.0, trend_monthly_pct=-0.0675, trend_n_weeks=40.0
+taxi-trip-estimator         10  rejected-20261218                   trend_slope_per_day=-0.0, trend_monthly_pct=-0.0675, trend_n_weeks=40.0
+taxi-trip-estimator         11  champion                            trend_slope_per_day=-0.0, trend_monthly_pct=-0.0665, trend_n_weeks=40.0

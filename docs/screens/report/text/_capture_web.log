@@ -1,0 +1,125 @@
+01_trang-chao h 1695
+02_tong-quan h 1695
+03_theo-gio h 1695
+04_khu-vuc h 1997
+pie slices 0
+MISSING 04b hover: Locator.scroll_into_view_if_needed: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator(".pi
+05_thanh-toan h 1337
+06_mo-rong h 2438
+07b_du-doan-du-bao-7-ngay cao 833
+07c_du-doan-du-bao-kiem-tra-60-ngay cao 833
+01_trang-chao h 1695
+02_tong-quan h 1695
+03_theo-gio h 1695
+04_khu-vuc h 1997
+pie Khu vực 0
+pie Thanh toán 0
+pie Tổng quan 0
+MISSING 04b Locator.hover: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator(".js-
+05_thanh-toan h 1337
+06_mo-rong h 2438
+07b_du-doan-du-bao-7-ngay cao 833
+07c_du-doan-du-bao-kiem-tra-60-ngay cao 833
+07d_du-doan-uoc-tinh-ngay-thuong cao 703
+07e_du-doan-uoc-tinh-25-12-2026 cao 703
+07f_du-doan-cuoc-theo-ngay cao 556
+07g_du-doan-ngay-le cao 1049
+07h_du-doan-chi-so-gia cao 495
+quãng đường = 5
+ngày 2027/01/05 | So với một ngày thường cùng thứ và giờ (12/01/2027): -0,9% (cước 27,90 so với 28,16 USD).
+07d_du-doan-uoc-tinh-ngay-thuong cao 703
+ngày 2026/12/25 | Ngày 25/12/2026 là Christmas Day. So với một ngày thường cùng thứ và giờ (18/12/2026): -9,4% (cước 28,87 so với 31,87 USD).
+07e_du-doan-uoc-tinh-25-12-2026 cao 703
+07f_du-doan-cuoc-theo-ngay cao 556
+07g_du-doan-ngay-le cao 1049
+07h_du-doan-chi-so-gia cao 495
+04b_hover-bieu-do ok; hovertext: 0 (dashboard không có biểu đồ tròn nên hover trên biểu đồ thanh)
+thử lại 07i_du-doan-tu-huan-luyen-lai Page.screenshot: Clipped area is either empty or outside the
+thử lại 07i_du-doan-tu-huan-luyen-lai Page.screenshot: Clipped area is either empty or outside the
+thử lại 07i_du-doan-tu-huan-luyen-lai Page.screenshot: Clipped area is either empty or outside the
+07j_du-doan-chat-luong-uoc-tinh cao 596
+07k_du-doan-chuyen-bat-thuong cao 1494
+thử lại 07l_du-doan-quan-ly-mo-hinh Page.screenshot: Clipped area is either empty or outside the
+thử lại 07l_du-doan-quan-ly-mo-hinh Page.screenshot: Clipped area is either empty or outside the
+thử lại 07l_du-doan-quan-ly-mo-hinh Page.screenshot: Clipped area is either empty or outside the
+08_chat-luong h 1470
+plotly plots 1
+04c hover donut, hovertext = 1
+07i_du-doan-tu-huan-luyen-lai chia 1 ảnh, cao 1386
+07l_du-doan-quan-ly-mo-hinh chia 1 ảnh, cao 345
+experiments {'taxi-anomaly': '3', 'taxi-fare-tip': '2', 'taxi-demand-forecast': '1', 'Default': '0'}
+10_mlflow-trang-chu http://localhost:5050/#/experiments
+11a_mlflow-runs-taxi-anomaly http://localhost:5050/#/experiments/3
+11b_mlflow-runs-taxi-fare-tip http://localhost:5050/#/experiments/2
+04c lại bằng mouse.move
+11c_mlflow-runs-taxi-demand-forecast http://localhost:5050/#/experiments/1
+11d_mlflow-runs-Default http://localhost:5050/#/experiments/0
+12_mlflow-compare http://localhost:5050/#/compare-runs?runs=["8cc42696d5cb4755b6248f951e325617","6c79300c28964c9fb999470331b2e168","4a261ba9793e48e3ba226d4c37ef7bf1","fb4ddda57ec44a4a99d915b68f825641","8687d6001971470a9f106bfa24738a0a","94467fcbabc445c59333c3f099f2df86","c766fc11e2d442a49d245e1ba369045a","db86d3c4fd8d49e69bcc97ebbda171dc","4583b2404bcf49fcae3f91b826722d12","488508fb2fb44655bb6e89ce101d1db8","3d2bb37749554aa4b3a882c4ad267b54","b65f0b01bf724df288570c271eb91459"]&experiments=["2"]
+13_mlflow-run-gbm-fare http://localhost:5050/#/experiments/2/runs/fb4ddda57ec44a4a99d915b68f825641
+14a_mlflow-artifact-fare-scatter http://localhost:5050/#/experiments/2/runs/fb4ddda57ec44a4a99d915b68f825641/artifactPath/fare_scatter.png
+14b_mlflow-artifact-forecast http://localhost:5050/#/experiments/1/runs/eec6c4e8038c4d779e19f98ed2bd657f/artifactPath/forecast_test_tail.png
+15_mlflow-registry http://localhost:5050/#/models
+16a_mlflow-model-taxi-trip-estimator http://localhost:5050/#/models/taxi-trip-estimator
+16b_mlflow-model-taxi-demand-forecaster http://localhost:5050/#/models/taxi-demand-forecaster
+16c_mlflow-model-taxi-fare-regressor http://localhost:5050/#/models/taxi-fare-regressor
+17_mlflow-version-estimator http://localhost:5050/#/models/taxi-trip-estimator/versions/11
+20_minio-buckets /browser
+21_minio-lake /browser/lake
+22_minio-silver-trips-clean /browser/lake/c2lsdmVyL3RyaXBzX2NsZWFuLw==
+23_minio-gold /browser/lake/Z29sZC8=
+24_minio-mlflow-artifacts /browser/mlflow/YXJ0aWZhY3RzLw==
+25_minio-checkpoints /browser/lake/bWxfc3RhdGUvY2hlY2twb2ludHMv
+26_minio-data /browser/data
+22_minio-silver-trips-clean lake silver/trips_clean
+23_minio-gold lake gold
+24_minio-mlflow-artifacts mlflow artifacts
+25_minio-checkpoints lake ml_state/checkpoints
+MISSING cột chỉ số taxi-demand-forecast Locator.click: Timeout 60000ms exceeded.
+Call log:
+  - waiting for get_by_role("checkbox",
+11a_mlflow-runs-taxi-demand-forecast
+live lần 1: Chuyến đã nhận = ? | nhãn Đang nhận dữ liệu = True
+30_truc-tiep h 1454
+MISSING cột chỉ số taxi-fare-tip Locator.click: Timeout 60000ms exceeded.
+Call log:
+  - waiting for get_by_role("checkbox",
+11b_mlflow-runs-taxi-fare-tip
+live lần 2: Chuyến đã nhận = ? | nhãn = False
+31_truc-tiep-sau-40s h 1695
+32_spark-jobs /jobs/
+32b_spark-stages /stages/
+32c_spark-sql /SQL/
+33_spark-streaming /StreamingQuery/
+MISSING cột chỉ số taxi-anomaly Locator.click: Timeout 60000ms exceeded.
+Call log:
+  - waiting for get_by_role("checkbox",
+11c_mlflow-runs-taxi-anomaly
+live lần 1: Chuyến đã nhận = ? | nhãn Đang nhận dữ liệu = True
+30_truc-tiep h 1454
+12_mlflow-compare
+13_mlflow-run-gbm-fare
+live lần 2: Chuyến đã nhận = ? | nhãn = True
+31_truc-tiep-sau-40s h 1454
+32_spark-jobs /jobs/
+32b_spark-stages /stages/
+15_mlflow-registry
+32c_spark-sql /SQL/
+16a_mlflow-model-taxi-trip-estimator
+33_spark-streaming /StreamingQuery/
+16b_mlflow-model-taxi-demand-forecaster
+16c_mlflow-model-taxi-fare-regressor
+17_mlflow-version-estimator
+11 taxi-demand-forecast
+11 taxi-fare-tip
+11 taxi-anomaly
+14a_kafkaui-topics
+14b_kafkaui-messages
+14c_kafkaui-brokers
+22_minio-silver-trips-clean lake silver/trips_clean
+23_minio-gold lake gold
+24_minio-mlflow-artifacts mlflow artifacts
+25_minio-checkpoints lake ml_state/checkpoints

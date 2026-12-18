@@ -1,0 +1,13 @@
++--------------------+----------+----------+-----------+-----------+-----------+-----------+-----------+-----------+
+|     retrain_id     |  status  | trigger  | new_rows  |   d_fc    |  d_fare   |   d_tip   |  d_anom   |   d_est   |
++--------------------+----------+----------+-----------+-----------+-----------+-----------+-----------+-----------+
+| rt-20261218080132  | skipped  | manual   | 0         | skipped   | skipped   | skipped   | skipped   | skipped   |
+| rt-20261218080201  | ok       | manual   | 51820     | error     | error     | error     | error     | error     |
+| rt-20261218080545  | ok       | manual   | 0         | rejected  | promoted  | promoted  | promoted  | rejected  |
+| rt-20261218080925  | ok       | manual   | 0         | promoted  | promoted  | promoted  | promoted  | promoted  |
+| rt-20261218081429  | ok       | manual   | 0         | rejected  | rejected  | rejected  | rejected  | rejected  |
+| rt-20261218081732  | ok       | manual   | 0         | promoted  | promoted  | promoted  | promoted  | promoted  |
+| rt-20261218082909  | ok       | manual   | 50746     | rejected  | rejected  | rejected  | rejected  | rejected  |
+| rt-20261218084115  | skipped  | catchup  | 0         | skipped   | skipped   | skipped   | skipped   | skipped   |
+| rt-20261218084151  | ok       | manual   | -102566   | promoted  | promoted  | promoted  | promoted  | promoted  |
++--------------------+----------+----------+-----------+-----------+-----------+-----------+-----------+-----------+

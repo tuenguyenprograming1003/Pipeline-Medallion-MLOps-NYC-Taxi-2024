@@ -1,0 +1,5 @@
+[09:43:48] đã gửi 219,000 message, lỗi gửi 0
+[09:44:18] đã gửi 222,000 message, lỗi gửi 0
+[09:44:48] đã gửi 225,000 message, lỗi gửi 0
+[09:45:18] đã gửi 228,000 message, lỗi gửi 0
+[09:45:48] đã gửi 231,000 message, lỗi gửi 0

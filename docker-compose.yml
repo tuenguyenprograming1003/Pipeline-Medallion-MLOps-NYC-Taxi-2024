@@ -1,0 +1,318 @@
+name: nyc-taxi-minio
+
+# Máy MASTER chạy: Kafka, MinIO, Spark master, Thrift (Hive SQL), dashboard.
+# Các máy WORKER chạy docker-compose.worker.yml và nối vào đây qua mạng ZeroTier.
+# Mẹo mạng: remote worker phân giải tên spark-master/minio/kafka thành MASTER_IP (extra_hosts),
+# còn master phân giải spark-worker-N thành IP ZeroTier của từng worker.
+
+x-spark: &spark
+  build: ./spark
+  image: nyc-taxi-spark:3.5.3
+  user: root
+  restart: unless-stopped
+
+services:
+  # ---------- Lưu trữ dùng chung (S3) ----------
+  minio:
+    image: pgsty/minio:latest
+    container_name: minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-minioadmin123}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ${MINIO_DIR:-../minio}:/data
+
+  minio-init:
+    image: amazon/aws-cli:latest
+    profiles: ["tools"]
+    restart: "no"
+    depends_on:
+      - minio
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-minioadmin123}
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint: >
+      /bin/sh -c "
+      until aws --endpoint-url http://minio:9000 s3 ls > /dev/null 2>&1; do echo 'doi minio...'; sleep 2; done;
+      aws --endpoint-url http://minio:9000 s3 mb s3://lake || true;
+      aws --endpoint-url http://minio:9000 s3 mb s3://data || true;
+      aws --endpoint-url http://minio:9000 s3 mb s3://mlflow || true;
+      aws --endpoint-url http://minio:9000 s3 ls"
+
+  # Đẩy 12 file parquet + taxi_zone_lookup.csv từ ổ đĩa lên bucket data
+  uploader:
+    image: amazon/aws-cli:latest
+    profiles: ["tools"]
+    restart: "no"
+    depends_on:
+      - minio
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-minioadmin123}
+      AWS_DEFAULT_REGION: us-east-1
+    volumes:
+      - ${DATA_DIR:-../data}:/data:ro
+    entrypoint: ["aws", "--endpoint-url", "http://minio:9000", "s3", "sync", "/data", "s3://data", "--exclude", "*", "--include", "*.parquet", "--include", "*.csv"]
+
+  # ---------- Ingestion ----------
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: kafka
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_LOG_SEGMENT_BYTES: 268435456
+      KAFKA_HEAP_OPTS: "-Xms512m -Xmx1g"
+    ports:
+      - "9092:9092"   # để worker từ xa đọc Kafka qua MASTER_IP:9092 (tên kafka -> MASTER_IP)
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    profiles: ["ui"]
+    container_name: kafka-ui
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    ports:
+      - "8089:8080"
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+  producer:
+    profiles: ["tools"]
+    build: ./producer
+    environment:
+      BOOTSTRAP: kafka:9092
+    volumes:
+      - ${DATA_DIR:-../data}:/data:ro
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+  # ---------- Spark master (driver chạy trong container này, chế độ client) ----------
+  spark-master:
+    <<: *spark
+    container_name: spark-master
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
+    environment:
+      DATA_URI: s3a://data
+      LAKE_URI: s3a://lake
+    extra_hosts:
+      - "spark-worker-1:${WORKER1_IP:-127.0.0.1}"
+      - "spark-worker-2:${WORKER2_IP:-127.0.0.1}"
+      - "spark-worker-3:${WORKER3_IP:-127.0.0.1}"
+    ports:
+      - "7077:7077"   # worker đăng ký vào master
+      - "7078:7078"   # driver RPC (executor từ xa kết nối ngược về)
+      - "7079:7079"   # driver block manager
+      - "8080:8080"   # Spark Master UI
+      - "4040:4040"   # Spark application UI
+    volumes:
+      - ./jobs:/opt/jobs:ro
+      - ./sql:/opt/sql:ro
+      - ivy-cache:/ivy
+
+  # ---------- Serving: Hive SQL (HiveServer2 protocol) ----------
+  spark-thrift:
+    <<: *spark
+    container_name: spark-thrift
+    hostname: spark-thrift
+    command:
+      - bash
+      - -c
+      - >-
+        SPARK_NO_DAEMONIZE=true /opt/spark/sbin/start-thriftserver.sh
+        --master local[2] --driver-memory 1g
+        --conf spark.jars.ivy=/ivy
+        --conf spark.sql.warehouse.dir=/metastore/warehouse
+        --conf spark.sql.session.timeZone=UTC
+        --conf "spark.hadoop.javax.jdo.option.ConnectionURL=jdbc:derby:;databaseName=/metastore/metastore_db;create=true"
+        --conf spark.hadoop.fs.s3a.endpoint=http://minio:9000
+        --conf spark.hadoop.fs.s3a.access.key=${MINIO_USER:-minioadmin}
+        --conf spark.hadoop.fs.s3a.secret.key=${MINIO_PASSWORD:-minioadmin123}
+        --conf spark.hadoop.fs.s3a.path.style.access=true
+        --conf spark.hadoop.fs.s3a.connection.ssl.enabled=false
+        --conf spark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem
+        --hiveconf hive.server2.thrift.port=10000
+        --hiveconf hive.server2.thrift.bind.host=0.0.0.0
+    ports:
+      - "10000:10000"
+    volumes:
+      - ./sql:/opt/sql:ro
+      - metastore:/metastore
+      - ivy-cache:/ivy
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/spark/bin/beeline -u jdbc:hive2://localhost:10000 -e 'select 1' > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 30s
+      retries: 40
+      start_period: 90s
+
+  # ---------- Dashboard (DuckDB đọc Gold trực tiếp từ MinIO) ----------
+  dashboard:
+    build: ./dashboard
+    container_name: dashboard
+    restart: unless-stopped
+    environment:
+      LAKE_URI: s3://lake
+      S3_ENDPOINT: minio:9000
+      S3_KEY: ${MINIO_USER:-minioadmin}
+      S3_SECRET: ${MINIO_PASSWORD:-minioadmin123}
+      ML_SERVE_URL: http://ml-serve:5001
+      MLFLOW_URL: http://localhost:${MLFLOW_HOST_PORT:-5050}
+    ports:
+      - "8501:8501"
+
+  # ---------- MLflow: metadata trong Postgres, artifact trong MinIO (bucket mlflow) ----------
+  postgres:
+    image: postgres:16-alpine
+    container_name: mlflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mlflow
+      POSTGRES_PASSWORD: mlflow
+      POSTGRES_DB: mlflow
+    volumes:
+      - mlflow-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlflow -d mlflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mlflow:
+    build: ./ml
+    image: nyc-taxi-ml:1
+    container_name: mlflow
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: >-
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql://mlflow:mlflow@postgres:5432/mlflow
+      --artifacts-destination s3://mlflow/artifacts --serve-artifacts
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-minioadmin123}
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_DEFAULT_REGION: us-east-1
+    ports:
+      - "${MLFLOW_HOST_PORT:-5050}:5000"   # 5000 trên macOS thường bị AirPlay Receiver chiếm
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  # Huấn luyện 3 bài ML (chạy một lần): ./run.sh ml_train
+  ml:
+    image: nyc-taxi-ml:1
+    profiles: ["tools"]
+    build: ./ml
+    volumes:
+      - ./ml:/app
+      - ./logs:/app/logs
+    environment:
+      LAKE_URI: s3://lake
+      S3_ENDPOINT: minio:9000
+      S3_KEY: ${MINIO_USER:-minioadmin}
+      S3_SECRET: ${MINIO_PASSWORD:-minioadmin123}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-minioadmin123}
+      AWS_DEFAULT_REGION: us-east-1
+      DUCK_MEM: 3GB
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+  # Phục vụ mô hình champion qua REST, TỰ NẠP LẠI khi alias champion đổi (ml/serve.py): ./run.sh ml_serve
+  ml-serve:
+    image: nyc-taxi-ml:1
+    profiles: ["serve"]
+    container_name: ml-serve
+    restart: unless-stopped
+    volumes:
+      - ./ml:/app
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-minioadmin123}
+      AWS_DEFAULT_REGION: us-east-1
+      POLL_SECONDS: 60
+    command: ["python", "serve.py"]
+    ports:
+      - "5001:5001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5001/ping', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  # Lịch huấn luyện lại hàng tuần (Chủ nhật 02:00 giờ Việt Nam, có bù lịch): ./run.sh ml_scheduler_up
+  ml-scheduler:
+    image: nyc-taxi-ml:1
+    profiles: ["serve"]
+    container_name: ml-scheduler
+    restart: unless-stopped
+    volumes:
+      - ./ml:/app
+      - ./logs:/app/logs
+    environment:
+      LAKE_URI: s3://lake
+      S3_ENDPOINT: minio:9000
+      S3_KEY: ${MINIO_USER:-minioadmin}
+      S3_SECRET: ${MINIO_PASSWORD:-minioadmin123}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-minioadmin123}
+      AWS_DEFAULT_REGION: us-east-1
+      DUCK_MEM: 3GB
+      TZ: Asia/Ho_Chi_Minh
+      RETRAIN_WEEKDAY: 6
+      RETRAIN_HOUR: 2
+      RETRAIN_CATCHUP_DAYS: 7
+    command: ["python", "scheduler.py"]
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+volumes:
+  kafka-data:
+  ivy-cache:
+  metastore:
+  mlflow-pg:

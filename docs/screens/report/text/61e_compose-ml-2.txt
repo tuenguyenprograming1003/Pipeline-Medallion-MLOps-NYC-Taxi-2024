@@ -1,0 +1,58 @@
+  ml-serve:
+    image: nyc-taxi-ml:1
+    profiles: ["serve"]
+    container_name: ml-serve
+    restart: unless-stopped
+    volumes:
+      - ./ml:/app
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-********}
+      AWS_DEFAULT_REGION: us-east-1
+      POLL_SECONDS: 60
+    command: ["python", "serve.py"]
+    ports:
+      - "5001:5001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5001/ping', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  # Lịch huấn luyện lại hàng tuần (Chủ nhật 02:00 giờ Việt Nam, có bù lịch): ./run.sh ml_scheduler_up
+  ml-scheduler:
+    image: nyc-taxi-ml:1
+    profiles: ["serve"]
+    container_name: ml-scheduler
+    restart: unless-stopped
+    volumes:
+      - ./ml:/app
+      - ./logs:/app/logs
+    environment:
+      LAKE_URI: s3://lake
+      S3_ENDPOINT: minio:9000
+      S3_KEY: ${MINIO_USER:-minioadmin}
+      S3_SECRET: ${MINIO_PASSWORD:-********}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-********}
+      AWS_DEFAULT_REGION: us-east-1
+      DUCK_MEM: 3GB
+      TZ: Asia/Ho_Chi_Minh
+      RETRAIN_WEEKDAY: 6
+      RETRAIN_HOUR: 2
+      RETRAIN_CATCHUP_DAYS: 7
+    command: ["python", "scheduler.py"]
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+volumes:
+  kafka-data:
+  ivy-cache:
+  metastore:
+  mlflow-pg:

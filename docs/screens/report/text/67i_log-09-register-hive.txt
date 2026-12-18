@@ -1,0 +1,119 @@
+Connecting to jdbc:hive2://localhost:10000
+Connected to: Spark SQL (version 3.5.3)
+Driver: Hive JDBC (version 2.3.9)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+0: jdbc:hive2://localhost:10000> -- Đăng ký các bảng Gold/Silver (Parquet ngoài) vào metastore để truy vấn bằng HiveQL qua beeline/JDBC
+0: jdbc:hive2://localhost:10000> CREATE DATABASE IF NOT EXISTS nyc;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.158 seconds)
+0: jdbc:hive2://localhost:10000> USE nyc;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.015 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS daily_summary;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.04 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS hourly_demand;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.014 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS zone_revenue;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.014 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS top_routes;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.016 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS payment_monthly;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.017 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS pipeline_counts;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.015 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS dq_summary;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.018 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> CREATE TABLE daily_summary    USING parquet LOCATION 's3a://lake/gold/daily_summary';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (1.099 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE hourly_demand    USING parquet LOCATION 's3a://lake/gold/hourly_demand';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.117 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE zone_revenue     USING parquet LOCATION 's3a://lake/gold/zone_revenue';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.137 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE top_routes       USING parquet LOCATION 's3a://lake/gold/top_routes';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.076 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE payment_monthly  USING parquet LOCATION 's3a://lake/gold/payment_monthly';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.073 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE pipeline_counts  USING parquet LOCATION 's3a://lake/gold/pipeline_counts';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.075 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE dq_summary       USING parquet LOCATION 's3a://lake/silver/dq_summary';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.108 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> SHOW TABLES;
++------------+------------------+--------------+
+| namespace  |    tableName     | isTemporary  |
++------------+------------------+--------------+
+| nyc        | daily_summary    | false        |
+| nyc        | dq_summary       | false        |
+| nyc        | hourly_demand    | false        |
+| nyc        | payment_monthly  | false        |
+| nyc        | pipeline_counts  | false        |
+| nyc        | top_routes       | false        |
+| nyc        | zone_revenue     | false        |
++------------+------------------+--------------+
+7 rows selected (0.464 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> Closing: 0: jdbc:hive2://localhost:10000

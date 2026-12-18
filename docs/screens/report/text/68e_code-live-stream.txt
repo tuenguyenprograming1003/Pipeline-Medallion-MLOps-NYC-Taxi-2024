@@ -1,0 +1,60 @@
+"""LIVE (streaming liên tục): Kafka -> Bronze -> Silver (+ Gold live định kỳ), chạy mãi cho tới khi bị dừng.
+
+Một ứng dụng Spark duy nhất (để dùng chung cổng driver 7078/7079), gồm hai truy vấn streaming nối tiếp nhau
+và một luồng nền tính lại Gold live (xem live_gold.py):
+  1) bronze_live:  Kafka topic taxi.trips.live -> Parquet  {LAKE}/bronze/trips_live   (giữ nguyên JSON gốc)
+  2) silver_live:  đọc file Bronze mới -> parse -> Data Quality -> append
+                   {LAKE}/silver/trips_live_clean  và  {LAKE}/silver/trips_live_rejected
+Mỗi micro-batch (mặc định 10 giây) xử lý những message mới, checkpoint cho phép dừng rồi chạy tiếp
+mà không mất và không đọc lại dữ liệu cũ.
+Lưu ý: khử trùng chỉ trong từng micro-batch (không giữ state giữa các batch).
+"""
+import os
+import sys
+
+from pyspark.sql import SparkSession, functions as F
+from pyspark.sql.types import (DateType, DoubleType, IntegerType, LongType, StringType, StructField,
+                               StructType, TimestampType)
+
+LAKE = os.environ.get("LAKE_URI", "/lake")
+BOOTSTRAP = os.environ.get("BOOTSTRAP", "kafka:9092")
+TOPIC = os.environ.get("LIVE_TOPIC", "taxi.trips.live")
+INTERVAL = os.environ.get("LIVE_TRIGGER", "10 seconds")
+
+SCHEMA = StructType([
+    StructField("VendorID", LongType()), StructField("tpep_pickup_datetime", StringType()),
+    StructField("tpep_dropoff_datetime", StringType()), StructField("passenger_count", LongType()),
+    StructField("trip_distance", DoubleType()), StructField("RatecodeID", LongType()),
+    StructField("store_and_fwd_flag", StringType()), StructField("PULocationID", LongType()),
+    StructField("DOLocationID", LongType()), StructField("payment_type", LongType()),
+    StructField("fare_amount", DoubleType()), StructField("extra", DoubleType()),
+    StructField("mta_tax", DoubleType()), StructField("tip_amount", DoubleType()),
+    StructField("tolls_amount", DoubleType()), StructField("improvement_surcharge", DoubleType()),
+    StructField("total_amount", DoubleType()), StructField("congestion_surcharge", DoubleType()),
+    StructField("Airport_fee", DoubleType()), StructField("_src_month", StringType()),
+])
+DEDUP_KEYS = ["vendor_id", "pickup_ts", "dropoff_ts", "pu_location_id", "do_location_id",
+              "trip_distance", "total_amount"]
+
+
+def to_bronze(kafka_df):
+    """Chuẩn hóa dòng Kafka thành bản ghi Bronze: giữ nguyên JSON + metadata."""
+    return kafka_df.select(
+        F.col("value").cast("string").alias("value"), F.col("topic"), F.col("partition"), F.col("offset"),
+        F.col("timestamp").alias("kafka_ts"), F.current_timestamp().alias("ingest_ts"),
+        F.lit("kafka_live").alias("source"),
+    ).withColumn("ingest_date", F.to_date("ingest_ts"))
+
+
+def parse_and_flag(bronze_df):
+    """JSON -> cột chuẩn (snake_case, đúng kiểu) -> gắn lý do loại (cùng luật với Silver lô, trừ luật năm 2024)."""
+    j = bronze_df.select(F.from_json("value", SCHEMA).alias("j"), "source", "ingest_ts").select("j.*", "source", "ingest_ts")
+    t = j.select(
+        F.col("VendorID").cast("int").alias("vendor_id"),
+        F.to_timestamp("tpep_pickup_datetime").alias("pickup_ts"),
+        F.to_timestamp("tpep_dropoff_datetime").alias("dropoff_ts"),
+        F.col("passenger_count").cast("int").alias("passenger_count"), "trip_distance",
+        F.col("RatecodeID").cast("int").alias("rate_code_id"), "store_and_fwd_flag",
+        F.col("PULocationID").cast("int").alias("pu_location_id"),
+        F.col("DOLocationID").cast("int").alias("do_location_id"),
+        F.col("payment_type").cast("int").alias("payment_type"),

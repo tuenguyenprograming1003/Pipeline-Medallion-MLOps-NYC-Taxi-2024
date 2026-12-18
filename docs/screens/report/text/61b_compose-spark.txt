@@ -1,0 +1,60 @@
+  spark-master:
+    <<: *spark
+    container_name: spark-master
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
+    environment:
+      DATA_URI: s3a://data
+      LAKE_URI: s3a://lake
+    extra_hosts:
+      - "spark-worker-1:${WORKER1_IP:-127.0.0.1}"
+      - "spark-worker-2:${WORKER2_IP:-127.0.0.1}"
+      - "spark-worker-3:${WORKER3_IP:-127.0.0.1}"
+    ports:
+      - "7077:7077"   # worker đăng ký vào master
+      - "7078:7078"   # driver RPC (executor từ xa kết nối ngược về)
+      - "7079:7079"   # driver block manager
+      - "8080:8080"   # Spark Master UI
+      - "4040:4040"   # Spark application UI
+    volumes:
+      - ./jobs:/opt/jobs:ro
+      - ./sql:/opt/sql:ro
+      - ivy-cache:/ivy
+
+  # ---------- Serving: Hive SQL (HiveServer2 protocol) ----------
+  spark-thrift:
+    <<: *spark
+    container_name: spark-thrift
+    hostname: spark-thrift
+    command:
+      - bash
+      - -c
+      - >-
+        SPARK_NO_DAEMONIZE=true /opt/spark/sbin/start-thriftserver.sh
+        --master ... --driver-memory 1g
+        --conf spark.jars.ivy=/ivy
+        --conf spark.sql.warehouse.dir=/metastore/warehouse
+        --conf spark.sql.session.timeZone=UTC
+        --conf "spark.hadoop.javax.jdo.option.ConnectionURL=jdbc:derby:;databaseName=/metastore/metastore_db;create=true"
+        --conf spark.hadoop.fs.s3a.endpoint=http://minio:9000
+        --conf spark.hadoop.fs.s3a.access.key=${MINIO_USER:-minioadmin}
+        --conf spark.hadoop.fs.s3a.secret.key=${MINIO_PASSWORD:-********}
+        --conf spark.hadoop.fs.s3a.path.style.access=true
+        --conf spark.hadoop.fs.s3a.connection.ssl.enabled=false
+        --conf spark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem
+        --hiveconf hive.server2.thrift.port=10000
+        --hiveconf hive.server2.thrift.bind.host=0.0.0.0
+    ports:
+      - "10000:10000"
+    volumes:
+      - ./sql:/opt/sql:ro
+      - metastore:/metastore
+      - ivy-cache:/ivy
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/spark/bin/beeline -u jdbc:hive2://localhost:10000 -e 'select 1' > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 30s
+      retries: 40
+      start_period: 90s
+
+  # ---------- Dashboard (DuckDB đọc Gold trực tiếp từ MinIO) ----------

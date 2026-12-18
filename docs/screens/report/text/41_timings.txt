@@ -1,0 +1,22 @@
+01_up,18
+02_upload_data,1
+03_produce,47
+04_bronze_stream,143
+05_bronze_batch,440
+06_silver,1224
+07_gold,182
+08_report,28
+09_register_hive,3
+
+--- thống kê chất lượng dữ liệu (log silver) ---
+|valid_rows             |39176672|95.159      |
+|clean_rows             |39176669|95.159      |
+|rejected_rows          |1993048 |4.841       |
+|invalid_passenger_count|401638  |0.976       |
+[SILVER] dim_zone: 265 khu vực | clean=39,176,669 | rejected=1,993,048
+java.util.concurrent.RejectedExecutionException: Task scala.concurrent.impl.CallbackRunnable@4e436978 rejected from java.util.concurrent.ThreadPoolExecutor@3929352d[Shutting down, pool size = 78, active threads = 0, queued tasks = 0, completed tasks = 225]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2065)
+java.util.concurrent.RejectedExecutionException: Task scala.concurrent.impl.CallbackRunnable@5372b729 rejected from java.util.concurrent.ThreadPoolExecutor@3929352d[Terminated, pool size = 61, active threads = 0, queued tasks = 0, completed tasks = 225]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2065)
+java.util.concurrent.RejectedExecutionException: Task scala.concurrent.impl.CallbackRunnable@453be08b rejected from java.util.concurrent.ThreadPoolExecutor@3929352d[Shutting down, pool size = 78, active threads = 0, queued tasks = 0, completed tasks = 225]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2065)

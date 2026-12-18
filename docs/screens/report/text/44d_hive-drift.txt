@@ -1,0 +1,32 @@
++--------------------+-----------------------------+----------------+---------+-----------+---------------------+
+|     retrain_id     |         computed_at         |    feature     |   psi   |   level   |      baseline       |
++--------------------+-----------------------------+----------------+---------+-----------+---------------------+
+| rt-20261218080201  | 2026-12-18 08:05:09.357503  | trip_distance  | 0.0189  | ổn định   | train_vs_holdout    |
+| rt-20261218080201  | 2026-12-18 08:05:09.359349  | fare_amount    | 0.0181  | ổn định   | train_vs_holdout    |
+| rt-20261218080201  | 2026-12-18 08:05:09.360293  | pickup_hour    | 9.018   | cảnh báo  | train_vs_holdout    |
+| rt-20261218080201  | 2026-12-18 08:05:09.363251  | trip_minutes   | 0.0058  | ổn định   | train_vs_holdout    |
+| rt-20261218080545  | 2026-12-18 08:08:47.293522  | trip_distance  | 0.0189  | ổn định   | train_vs_holdout    |
+| rt-20261218080545  | 2026-12-18 08:08:47.29559   | fare_amount    | 0.0181  | ổn định   | train_vs_holdout    |
+| rt-20261218080545  | 2026-12-18 08:08:47.296406  | pickup_hour    | 9.018   | cảnh báo  | train_vs_holdout    |
+| rt-20261218080545  | 2026-12-18 08:08:47.299418  | trip_minutes   | 0.0058  | ổn định   | train_vs_holdout    |
+| rt-20261218080925  | 2026-12-18 08:12:30.901222  | trip_distance  | 0.0189  | ổn định   | train_vs_holdout    |
+| rt-20261218080925  | 2026-12-18 08:12:30.90311   | fare_amount    | 0.0181  | ổn định   | train_vs_holdout    |
+| rt-20261218080925  | 2026-12-18 08:12:30.903956  | pickup_hour    | 9.018   | cảnh báo  | train_vs_holdout    |
+| rt-20261218080925  | 2026-12-18 08:12:30.906886  | trip_minutes   | 0.0058  | ổn định   | train_vs_holdout    |
+| rt-20261218081429  | 2026-12-18 08:16:56.293811  | trip_distance  | 0.0     | ổn định   | champion_reference  |
+| rt-20261218081429  | 2026-12-18 08:16:56.347363  | fare_amount    | 1.0E-4  | ổn định   | champion_reference  |
+| rt-20261218081429  | 2026-12-18 08:16:56.389498  | pickup_hour    | 0.0     | ổn định   | champion_reference  |
+| rt-20261218081429  | 2026-12-18 08:16:56.462487  | trip_minutes   | 0.0     | ổn định   | champion_reference  |
+| rt-20261218081732  | 2026-12-18 08:19:29.568632  | trip_distance  | 0.0     | ổn định   | champion_reference  |
+| rt-20261218081732  | 2026-12-18 08:19:29.630025  | fare_amount    | 1.0E-4  | ổn định   | champion_reference  |
+| rt-20261218081732  | 2026-12-18 08:19:29.677484  | pickup_hour    | 0.0     | ổn định   | champion_reference  |
+| rt-20261218081732  | 2026-12-18 08:19:29.759223  | trip_minutes   | 0.0     | ổn định   | champion_reference  |
+| rt-20261218082909  | 2026-12-18 08:39:54.430971  | trip_distance  | 0.0     | ổn định   | champion_reference  |
+| rt-20261218082909  | 2026-12-18 08:39:54.537704  | fare_amount    | 1.0E-4  | ổn định   | champion_reference  |
+| rt-20261218082909  | 2026-12-18 08:39:54.636924  | pickup_hour    | 0.0     | ổn định   | champion_reference  |
+| rt-20261218082909  | 2026-12-18 08:39:55.537281  | trip_minutes   | 0.0     | ổn định   | champion_reference  |
+| rt-20261218084151  | 2026-12-18 08:50:54.683079  | trip_distance  | 0.0     | ổn định   | champion_reference  |
+| rt-20261218084151  | 2026-12-18 08:50:54.763058  | fare_amount    | 1.0E-4  | ổn định   | champion_reference  |
+| rt-20261218084151  | 2026-12-18 08:50:54.827644  | pickup_hour    | 0.0     | ổn định   | champion_reference  |
+| rt-20261218084151  | 2026-12-18 08:50:54.92152   | trip_minutes   | 0.0     | ổn định   | champion_reference  |
++--------------------+-----------------------------+----------------+---------+-----------+---------------------+
