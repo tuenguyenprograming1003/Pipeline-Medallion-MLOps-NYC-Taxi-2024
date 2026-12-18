@@ -1,0 +1,12 @@
+ Container mlflow Running 
+ Container mlflow-postgres Running 
+ Container mlflow-postgres Waiting 
+ Container mlflow-postgres Healthy 
+ Container mlflow Waiting 
+ Container mlflow Healthy 
+ Container nyc-taxi-minio-ml-run-eb37872168d5 Creating 
+ Container nyc-taxi-minio-ml-run-eb37872168d5 Created 
+  khoảng dữ liệu [..., ...): 39,176,669 chuyến; lấy mẫu xấp xỉ 1,000,000 chuyến (k=256/10000)
+A. cơ bản (7 cột, kết quả cũ): MAE $2.438 R2 0.9361
+B. cơ bản + lịch KHÔNG có month/doy: MAE $2.433 R2 0.9357
+C. đầy đủ (bản đang dùng): MAE $2.488 R2 0.9328

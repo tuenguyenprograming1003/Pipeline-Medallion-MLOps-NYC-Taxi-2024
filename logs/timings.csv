@@ -1,0 +1,9 @@
+01_up,18
+02_upload_data,1
+03_produce,47
+04_bronze_stream,143
+05_bronze_batch,440
+06_silver,1224
+07_gold,182
+08_report,28
+09_register_hive,3

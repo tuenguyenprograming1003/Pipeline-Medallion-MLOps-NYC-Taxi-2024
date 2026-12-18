@@ -1,0 +1,25 @@
+Unable to find image 'mcr.microsoft.com/playwright/python:v1.49.0-noble' locally
+v1.49.0-noble: Pulling from playwright/python
+6e9eccf0b728: Pulling fs layer
+add8217a8dd6: Pulling fs layer
+faf213336184: Pulling fs layer
+33e7d00b2512: Pulling fs layer
+33e7d00b2512: Waiting
+add8217a8dd6: Verifying Checksum
+add8217a8dd6: Download complete
+6e9eccf0b728: Download complete
+6e9eccf0b728: Pull complete
+add8217a8dd6: Pull complete
+faf213336184: Verifying Checksum
+faf213336184: Download complete
+faf213336184: Pull complete
+33e7d00b2512: Verifying Checksum
+33e7d00b2512: Download complete
+33e7d00b2512: Pull complete
+Digest: sha256:35a390e70ab8ba7fbc909dc01af2329e287e89ccc8fb2f04a1a7ae94cacc5c30
+Status: Downloaded newer image for mcr.microsoft.com/playwright/python:v1.49.0-noble
+Traceback (most recent call last):
+  File "/s/shot.py", line 1, in <module>
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'
+done

@@ -1,0 +1,53 @@
+26/12/16 07:39:05 INFO SparkContext: Running Spark version 3.5.3
+26/12/16 07:39:05 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/16 07:39:05 INFO SparkContext: Java version 17.0.12
+26/12/16 07:39:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 07:39:05 INFO ResourceUtils: ==============================================================
+26/12/16 07:39:05 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 07:39:05 INFO ResourceUtils: ==============================================================
+26/12/16 07:39:05 INFO SparkContext: Submitted application: gold
+26/12/16 07:39:05 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 07:39:05 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 07:39:05 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 07:39:05 INFO SecurityManager: Changing view acls to: root
+26/12/16 07:39:05 INFO SecurityManager: Changing modify acls to: root
+26/12/16 07:39:05 INFO SecurityManager: Changing view acls groups to: 
+26/12/16 07:39:05 INFO SecurityManager: Changing modify acls groups to: 
+26/12/16 07:39:05 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/16 07:39:05 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/16 07:39:05 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 07:39:05 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 07:39:05 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 07:39:05 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 07:39:05 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 07:39:05 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-4440f628-502f-43b7-bc7c-95e1e3524706
+26/12/16 07:39:05 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/16 07:39:05 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 07:39:05 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 07:39:05 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 07:39:05 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/16 07:39:05 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.6:7077 after 11 ms (0 ms spent in bootstraps)
+26/12/16 07:39:05 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261216073905-0003
+26/12/16 07:39:05 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216073905-0003/0 on worker-20261216070250-spark-worker-3-7078 (spark-worker-3:7078) with 2 core(s)
+26/12/16 07:39:05 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216073905-0003/0 on hostPort spark-worker-3:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:39:05 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216073905-0003/1 on worker-20261216070109-spark-worker-2-7078 (spark-worker-2:7078) with 2 core(s)
+26/12/16 07:39:05 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216073905-0003/1 on hostPort spark-worker-2:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:39:05 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216073905-0003/2 on worker-20261216070311-spark-worker-1-7078 (spark-worker-1:7078) with 2 core(s)
+26/12/16 07:39:05 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216073905-0003/2 on hostPort spark-worker-1:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:39:05 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/16 07:39:05 INFO NettyBlockTransferService: Server created on spark-master 0.0.0.0:7079
+26/12/16 07:39:05 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 07:39:05 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:39:05 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:7079 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:39:05 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:39:05 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:39:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216073905-0003/0 is now RUNNING
+26/12/16 07:39:06 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/16 07:39:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216073905-0003/1 is now RUNNING
+26/12/16 07:39:06 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/16 07:39:11 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[GOLD] daily_summary: 366 dòng
+[GOLD] hourly_demand: 168 dòng
+[GOLD] zone_revenue: 262 dòng
+[GOLD] top_routes: 200 dòng
+[GOLD] payment_monthly: 60 dòng

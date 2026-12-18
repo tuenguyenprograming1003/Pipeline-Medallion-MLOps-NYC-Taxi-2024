@@ -1,0 +1,915 @@
+ Container minio Running 
+ Container nyc-taxi-minio-minio-init-run-894aca223141 Creating 
+ Container nyc-taxi-minio-minio-init-run-894aca223141 Created 
+delete: s3://lake/bronze/trips_batch/source=batch/ingest_date=2026-12-16/part-00002-8398e415-d37d-4788-8729-8ee135488c3c.c000.snappy.parquet
+delete: s3://lake/bronze/trips_batch/source=batch/ingest_date=2026-12-16/part-00000-0eb318cb-34a2-4fb2-89c7-f78a03a4b5f1.c000.snappy.parquet
+delete: s3://lake/bronze/trips_batch/_SUCCESS
+delete: s3://lake/bronze/trips_batch/source=batch/ingest_date=2026-12-16/part-00004-0eb318cb-34a2-4fb2-89c7-f78a03a4b5f1.c000.snappy.parquet
+delete: s3://lake/bronze/trips_batch/source=batch/ingest_date=2026-12-16/part-00000-8398e415-d37d-4788-8729-8ee135488c3c.c000.snappy.parquet
+delete: s3://lake/bronze/trips_batch/source=batch/ingest_date=2026-12-16/part-00002-0eb318cb-34a2-4fb2-89c7-f78a03a4b5f1.c000.snappy.parquet
+delete: s3://lake/bronze/trips_batch/source=batch/ingest_date=2026-12-16/part-00004-8398e415-d37d-4788-8729-8ee135488c3c.c000.snappy.parquet
+ Container dashboard Stopping 
+ Container minio Stopping 
+ Container spark-thrift Stopping 
+ Container spark-master Stopping 
+ Container kafka Stopping 
+ Container minio Stopped 
+ Container minio Removing 
+ Container minio Removed 
+ Container dashboard Stopped 
+ Container dashboard Removing 
+ Container dashboard Removed 
+ Container spark-master Stopped 
+ Container spark-master Removing 
+ Container spark-master Removed 
+ Container kafka Stopped 
+ Container kafka Removing 
+ Container kafka Removed 
+ Container spark-thrift Stopped 
+ Container spark-thrift Removing 
+ Container spark-thrift Removed 
+ Network nyc-taxi-minio_default Removing 
+ Network nyc-taxi-minio_default Removed 
+Đã reset lake và Kafka
+▶ 01_up
+ Image nyc-taxi-spark:3.5.3 Building 
+ Image nyc-taxi-minio-dashboard Building 
+ Image nyc-taxi-spark:3.5.3 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.55kB done
+#1 DONE 0.0s
+
+#2 [dashboard internal] load build definition from Dockerfile
+#2 transferring dockerfile: 313B done
+#2 DONE 0.0s
+
+#3 [spark-master internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.21kB done
+#3 DONE 0.0s
+
+#4 [spark-thrift internal] load metadata for docker.io/apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+#4 DONE 0.0s
+
+#5 [spark-thrift internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [spark-master 1/8] FROM docker.io/apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+#6 DONE 0.0s
+
+#7 [spark-master 4/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/wildfly/openssl/wildfly-openssl/1.0.7.Final/wildfly-openssl-1.0.7.Final.jar /opt/spark/jars/
+#7 DONE 0.3s
+
+#8 [spark-thrift 8/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar /opt/spark/jars/
+#8 DONE 0.3s
+
+#9 [spark-thrift 2/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar /opt/spark/jars/
+#9 DONE 0.3s
+
+#10 [spark-thrift 3/8] ADD --chmod=644 https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar /opt/spark/jars/
+#10 DONE 0.3s
+
+#11 [spark-thrift 6/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.3/spark-token-provider-kafka-0-10_2.12-3.5.3.jar /opt/spark/jars/
+#11 DONE 0.3s
+
+#12 [spark-master 7/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar /opt/spark/jars/
+#12 DONE 0.3s
+
+#13 [spark-master 5/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.3/spark-sql-kafka-0-10_2.12-3.5.3.jar /opt/spark/jars/
+#13 DONE 0.3s
+
+#14 [spark-master 6/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.3/spark-token-provider-kafka-0-10_2.12-3.5.3.jar /opt/spark/jars/
+#14 CACHED
+
+#15 [spark-master 7/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar /opt/spark/jars/
+#15 CACHED
+
+#16 [spark-master 5/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.3/spark-sql-kafka-0-10_2.12-3.5.3.jar /opt/spark/jars/
+#16 CACHED
+
+#17 [spark-master 2/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar /opt/spark/jars/
+#17 CACHED
+
+#18 [spark-master 4/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/wildfly/openssl/wildfly-openssl/1.0.7.Final/wildfly-openssl-1.0.7.Final.jar /opt/spark/jars/
+#18 CACHED
+
+#19 [spark-master 3/8] ADD --chmod=644 https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar /opt/spark/jars/
+#19 CACHED
+
+#20 [spark-master 8/8] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar /opt/spark/jars/
+#20 CACHED
+
+#21 [spark-thrift] exporting to image
+#21 exporting layers done
+#21 writing image sha256:7cc9b16530b4613164383b1e2dec6d1e755cd811f960183961b8aec15947040c 0.0s done
+#21 naming to docker.io/library/nyc-taxi-spark:3.5.3 0.0s done
+#21 DONE 0.0s
+
+#22 [spark-master] exporting to image
+#22 exporting layers done
+#22 writing image sha256:216ffc88d79b939b033b00b81205a418dd2d90c8b0bfcc0aeb7d4f52a6b43946 0.0s done
+#22 naming to docker.io/library/nyc-taxi-spark:3.5.3 0.0s done
+#22 DONE 0.1s
+
+#23 [dashboard internal] load metadata for docker.io/library/python:3.11-slim
+#23 ...
+
+#24 [spark-thrift] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#25 [spark-master] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#23 [dashboard internal] load metadata for docker.io/library/python:3.11-slim
+#23 DONE 1.6s
+
+#26 [dashboard internal] load .dockerignore
+#26 transferring context: 2B done
+#26 DONE 0.0s
+
+#27 [dashboard 1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#27 DONE 0.0s
+
+#28 [dashboard internal] load build context
+#28 transferring context: 28B done
+#28 DONE 0.0s
+
+#29 [dashboard 2/4] RUN pip install --no-cache-dir streamlit==1.39.0 duckdb==1.1.3 pandas==2.2.3 plotly==5.24.1
+#29 CACHED
+
+#30 [dashboard 3/4] WORKDIR /app
+#30 CACHED
+
+#31 [dashboard 4/4] COPY app.py .
+#31 CACHED
+
+#32 [dashboard] exporting to image
+#32 exporting layers done
+#32 writing image sha256:c8badc2d1138911ca2b928d94093daa61701cd45677d12d6df64a816f6e349b5 done
+#32 naming to docker.io/library/nyc-taxi-minio-dashboard done
+#32 DONE 0.0s
+
+#33 [dashboard] resolving provenance for metadata file
+#33 DONE 0.0s
+ Image nyc-taxi-spark:3.5.3 Built 
+ Image nyc-taxi-spark:3.5.3 Built 
+ Image nyc-taxi-minio-dashboard Built 
+ Volume nyc-taxi-minio_kafka-data Creating 
+ Volume nyc-taxi-minio_metastore Creating 
+ Network nyc-taxi-minio_default Creating 
+ Volume nyc-taxi-minio_metastore Created 
+ Volume nyc-taxi-minio_kafka-data Created 
+ Network nyc-taxi-minio_default Created 
+ Container spark-thrift Creating 
+ Container spark-master Creating 
+ Container dashboard Creating 
+ Container kafka Creating 
+ Container minio Creating 
+ Container dashboard Created 
+ Container minio Created 
+ Container spark-thrift Created 
+ Container spark-master Created 
+ Container kafka Created 
+ Container spark-thrift Starting 
+ Container kafka Starting 
+ Container dashboard Starting 
+ Container minio Starting 
+ Container spark-master Starting 
+ Container spark-thrift Started 
+ Container kafka Started 
+ Container dashboard Started 
+ Container minio Started 
+ Container spark-master Started 
+ Container spark-master Waiting 
+ Container dashboard Waiting 
+ Container kafka Waiting 
+ Container minio Waiting 
+ Container spark-thrift Waiting 
+ Container minio Healthy 
+ Container dashboard Healthy 
+ Container spark-master Healthy 
+ Container kafka Healthy 
+ Container spark-thrift Healthy 
+ Container minio Running 
+ Container nyc-taxi-minio-minio-init-run-9bf80d8605bd Creating 
+ Container nyc-taxi-minio-minio-init-run-9bf80d8605bd Created 
+make_bucket failed: s3://lake An error occurred (BucketAlreadyOwnedByYou) when calling the CreateBucket operation: Your previous request to create the named bucket succeeded and you already own it.
+make_bucket failed: s3://data An error occurred (BucketAlreadyOwnedByYou) when calling the CreateBucket operation: Your previous request to create the named bucket succeeded and you already own it.
+2026-12-16 05:21:46 data
+2026-12-16 05:21:45 lake
+✔ 01_up: 18s
+▶ 02_upload_data
+ Container minio Running 
+ Container nyc-taxi-minio-uploader-run-629f2a44a7e4 Creating 
+ Container nyc-taxi-minio-uploader-run-629f2a44a7e4 Created 
+✔ 02_upload_data: 1s
+▶ 03_produce
+ Container kafka Running 
+ Image nyc-taxi-minio-producer Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 572B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 30B
+#2 transferring dockerfile: 203B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 4.08kB done
+#6 DONE 0.0s
+
+#7 [3/4] WORKDIR /app
+#7 CACHED
+
+#8 [2/4] RUN pip install --no-cache-dir confluent-kafka==2.5.3 pyarrow==17.0.0
+#8 CACHED
+
+#9 [4/4] COPY producer.py .
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:6e0da486053b082227462ce7c0e1d36545d4f2ed3a3ed8810f9add7f9f1eb4fc 0.0s done
+#10 naming to docker.io/library/nyc-taxi-minio-producer 0.0s done
+#10 DONE 0.1s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+ Image nyc-taxi-minio-producer Built 
+ Container kafka Waiting 
+ Container kafka Healthy 
+ Container nyc-taxi-minio-producer-run-b3d7cee4cdf2 Creating 
+ Container nyc-taxi-minio-producer-run-b3d7cee4cdf2 Created 
+Đã tạo topic taxi.trips.raw
+Tháng 01: 2,964,624 dòng trong 36.5s (81,255 msg/s)
+TỔNG: 2,964,624 message trong 36.5s (81,253 msg/s), lỗi gửi: 0
+✔ 03_produce: 47s
+▶ 04_bronze_stream
+26/12/16 07:08:58 INFO SparkContext: Running Spark version 3.5.3
+26/12/16 07:08:58 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/16 07:08:58 INFO SparkContext: Java version 17.0.12
+26/12/16 07:08:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 07:08:58 INFO ResourceUtils: ==============================================================
+26/12/16 07:08:58 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 07:08:58 INFO ResourceUtils: ==============================================================
+26/12/16 07:08:58 INFO SparkContext: Submitted application: bronze_stream
+26/12/16 07:08:58 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 07:08:58 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 07:08:58 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 07:08:58 INFO SecurityManager: Changing view acls to: root
+26/12/16 07:08:58 INFO SecurityManager: Changing modify acls to: root
+26/12/16 07:08:58 INFO SecurityManager: Changing view acls groups to: 
+26/12/16 07:08:58 INFO SecurityManager: Changing modify acls groups to: 
+26/12/16 07:08:58 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/16 07:08:58 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/16 07:08:58 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 07:08:58 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 07:08:58 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 07:08:58 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 07:08:58 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 07:08:59 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-5f73e1a3-709f-4bc5-951e-c734e7c4b7ce
+26/12/16 07:08:59 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/16 07:08:59 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 07:08:59 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 07:08:59 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 07:08:59 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/16 07:08:59 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.6:7077 after 10 ms (0 ms spent in bootstraps)
+26/12/16 07:08:59 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261216070859-0000
+26/12/16 07:08:59 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/16 07:08:59 INFO NettyBlockTransferService: Server created on spark-master 0.0.0.0:7079
+26/12/16 07:08:59 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 07:08:59 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:08:59 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:7079 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:08:59 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:08:59 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:08:59 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216070859-0000/0 on worker-20261216070250-spark-worker-3-7078 (spark-worker-3:7078) with 2 core(s)
+26/12/16 07:08:59 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216070859-0000/0 on hostPort spark-worker-3:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:08:59 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216070859-0000/1 on worker-20261216070109-spark-worker-2-7078 (spark-worker-2:7078) with 2 core(s)
+26/12/16 07:08:59 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216070859-0000/1 on hostPort spark-worker-2:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:08:59 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216070859-0000/2 on worker-20261216070311-spark-worker-1-7078 (spark-worker-1:7078) with 2 core(s)
+26/12/16 07:08:59 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216070859-0000/2 on hostPort spark-worker-1:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:08:59 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/16 07:08:59 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216070859-0000/1 is now RUNNING
+26/12/16 07:08:59 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216070859-0000/0 is now RUNNING
+26/12/16 07:09:00 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/16 07:09:00 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/16 07:09:01 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+[BRONZE-STREAM] tổng số dòng source=kafka: 2,964,624
+✔ 04_bronze_stream: 143s
+▶ 05_bronze_batch
+26/12/16 07:11:21 INFO SparkContext: Running Spark version 3.5.3
+26/12/16 07:11:21 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/16 07:11:21 INFO SparkContext: Java version 17.0.12
+26/12/16 07:11:21 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 07:11:21 INFO ResourceUtils: ==============================================================
+26/12/16 07:11:21 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 07:11:21 INFO ResourceUtils: ==============================================================
+26/12/16 07:11:21 INFO SparkContext: Submitted application: bronze_batch
+26/12/16 07:11:21 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 07:11:21 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 07:11:21 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 07:11:21 INFO SecurityManager: Changing view acls to: root
+26/12/16 07:11:21 INFO SecurityManager: Changing modify acls to: root
+26/12/16 07:11:21 INFO SecurityManager: Changing view acls groups to: 
+26/12/16 07:11:21 INFO SecurityManager: Changing modify acls groups to: 
+26/12/16 07:11:21 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/16 07:11:21 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/16 07:11:21 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 07:11:21 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 07:11:21 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 07:11:21 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 07:11:21 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 07:11:21 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ca192f45-ed42-4cca-a6cd-21a86ec322c3
+26/12/16 07:11:21 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/16 07:11:21 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 07:11:21 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 07:11:21 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 07:11:21 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/16 07:11:21 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.6:7077 after 11 ms (0 ms spent in bootstraps)
+26/12/16 07:11:21 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261216071121-0001
+26/12/16 07:11:21 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216071121-0001/0 on worker-20261216070250-spark-worker-3-7078 (spark-worker-3:7078) with 2 core(s)
+26/12/16 07:11:21 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216071121-0001/0 on hostPort spark-worker-3:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:11:21 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216071121-0001/1 on worker-20261216070109-spark-worker-2-7078 (spark-worker-2:7078) with 2 core(s)
+26/12/16 07:11:21 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216071121-0001/1 on hostPort spark-worker-2:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:11:21 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216071121-0001/2 on worker-20261216070311-spark-worker-1-7078 (spark-worker-1:7078) with 2 core(s)
+26/12/16 07:11:21 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216071121-0001/2 on hostPort spark-worker-1:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:11:21 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/16 07:11:21 INFO NettyBlockTransferService: Server created on spark-master 0.0.0.0:7079
+26/12/16 07:11:21 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 07:11:21 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:11:21 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:7079 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:11:21 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:11:21 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:11:21 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216071121-0001/0 is now RUNNING
+26/12/16 07:11:21 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/16 07:11:21 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216071121-0001/2 is now RUNNING
+26/12/16 07:11:21 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/16 07:11:25 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[BRONZE-BATCH] tháng ['02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'] -> tổng số dòng source=batch: 38,205,096
+✔ 05_bronze_batch: 440s
+▶ 06_silver
+26/12/16 07:18:42 INFO SparkContext: Running Spark version 3.5.3
+26/12/16 07:18:42 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/16 07:18:42 INFO SparkContext: Java version 17.0.12
+26/12/16 07:18:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 07:18:42 INFO ResourceUtils: ==============================================================
+26/12/16 07:18:42 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 07:18:42 INFO ResourceUtils: ==============================================================
+26/12/16 07:18:42 INFO SparkContext: Submitted application: silver
+26/12/16 07:18:42 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 07:18:42 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 07:18:42 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 07:18:42 INFO SecurityManager: Changing view acls to: root
+26/12/16 07:18:42 INFO SecurityManager: Changing modify acls to: root
+26/12/16 07:18:42 INFO SecurityManager: Changing view acls groups to: 
+26/12/16 07:18:42 INFO SecurityManager: Changing modify acls groups to: 
+26/12/16 07:18:42 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/16 07:18:42 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/16 07:18:42 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 07:18:42 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 07:18:42 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 07:18:42 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 07:18:42 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 07:18:42 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-1d2933f1-0999-4ef4-a02f-7b60d10b2ab9
+26/12/16 07:18:42 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/16 07:18:42 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 07:18:42 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 07:18:42 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 07:18:42 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/16 07:18:42 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.6:7077 after 11 ms (0 ms spent in bootstraps)
+26/12/16 07:18:42 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261216071842-0002
+26/12/16 07:18:42 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216071842-0002/0 on worker-20261216070250-spark-worker-3-7078 (spark-worker-3:7078) with 2 core(s)
+26/12/16 07:18:42 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216071842-0002/0 on hostPort spark-worker-3:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:18:42 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216071842-0002/1 on worker-20261216070109-spark-worker-2-7078 (spark-worker-2:7078) with 2 core(s)
+26/12/16 07:18:42 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216071842-0002/1 on hostPort spark-worker-2:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:18:42 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216071842-0002/2 on worker-20261216070311-spark-worker-1-7078 (spark-worker-1:7078) with 2 core(s)
+26/12/16 07:18:42 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216071842-0002/2 on hostPort spark-worker-1:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:18:42 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/16 07:18:42 INFO NettyBlockTransferService: Server created on spark-master 0.0.0.0:7079
+26/12/16 07:18:42 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 07:18:42 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:18:42 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:7079 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:18:42 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:18:42 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:18:42 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/16 07:18:42 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216071842-0002/0 is now RUNNING
+26/12/16 07:18:42 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216071842-0002/1 is now RUNNING
+26/12/16 07:18:42 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[SILVER] đã parse 41,169,720 dòng từ Bronze
+26/12/16 07:27:19 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[SILVER] Data Quality summary:
++-----------------------+--------+------------+
+|metric                 |rows    |pct_of_total|
++-----------------------+--------+------------+
+|total_rows             |41169720|100.0       |
+|valid_rows             |39176672|95.159      |
+|clean_rows             |39176669|95.159      |
+|rejected_rows          |1993048 |4.841       |
+|distance_out_of_range  |777918  |1.89        |
+|fare_out_of_range      |748320  |1.818       |
+|total_non_positive     |614406  |1.492       |
+|duration_under_1min    |501570  |1.218       |
+|invalid_passenger_count|401638  |0.976       |
+|duration_over_6h       |22023   |0.053       |
+|dropoff_before_pickup  |1575    |0.004       |
+|negative_tip           |1331    |0.003       |
+|pickup_outside_2024    |56      |0.0         |
+|duplicates_removed     |3       |0.0         |
++-----------------------+--------+------------+
+
+[SILVER] dim_zone: 265 khu vực | clean=39,176,669 | rejected=1,993,048
+26/12/16 07:39:03 ERROR TransportResponseHandler: Still have 1 requests outstanding when connection from /192.168.65.1:26750 is closed
+26/12/16 07:39:03 ERROR TransportResponseHandler: Still have 1 requests outstanding when connection from /192.168.65.1:18952 is closed
+java.util.concurrent.RejectedExecutionException: Task scala.concurrent.impl.CallbackRunnable@4e436978 rejected from java.util.concurrent.ThreadPoolExecutor@3929352d[Shutting down, pool size = 78, active threads = 0, queued tasks = 0, completed tasks = 225]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2065)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:833)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1365)
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+	at scala.concurrent.Promise.complete(Promise.scala:53)
+	at scala.concurrent.Promise.complete$(Promise.scala:52)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+	at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99)
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+	at scala.concurrent.Promise.complete(Promise.scala:53)
+	at scala.concurrent.Promise.complete$(Promise.scala:52)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+	at scala.concurrent.BatchingExecutor$Batch.processBatch$1(BatchingExecutor.scala:67)
+	at scala.concurrent.BatchingExecutor$Batch.$anonfun$run$1(BatchingExecutor.scala:82)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:85)
+	at scala.concurrent.BatchingExecutor$Batch.run(BatchingExecutor.scala:59)
+	at scala.concurrent.Future$InternalCallbackExecutor$.unbatchedExecute(Future.scala:875)
+	at scala.concurrent.BatchingExecutor.execute(BatchingExecutor.scala:110)
+	at scala.concurrent.BatchingExecutor.execute$(BatchingExecutor.scala:107)
+	at scala.concurrent.Future$InternalCallbackExecutor$.execute(Future.scala:873)
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+	at scala.concurrent.Promise.tryFailure(Promise.scala:112)
+	at scala.concurrent.Promise.tryFailure$(Promise.scala:112)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryFailure(Promise.scala:187)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.org$apache$spark$rpc$netty$NettyRpcEnv$$onFailure$1(NettyRpcEnv.scala:214)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$6(NettyRpcEnv.scala:245)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$6$adapted(NettyRpcEnv.scala:245)
+	at org.apache.spark.rpc.netty.RpcOutboxMessage.onFailure(Outbox.scala:86)
+	at org.apache.spark.network.client.TransportResponseHandler.failOutstandingRequests(TransportResponseHandler.java:118)
+	at org.apache.spark.network.client.TransportResponseHandler.channelInactive(TransportResponseHandler.java:147)
+	at org.apache.spark.network.server.TransportChannelHandler.channelInactive(TransportChannelHandler.java:117)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:305)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelInactive(ChannelInboundHandlerAdapter.java:81)
+	at io.netty.handler.timeout.IdleStateHandler.channelInactive(IdleStateHandler.java:277)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:303)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelInactive(ChannelInboundHandlerAdapter.java:81)
+	at org.apache.spark.network.util.TransportFrameDecoder.channelInactive(TransportFrameDecoder.java:225)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:305)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelInactive(DefaultChannelPipeline.java:1405)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:301)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelInactive(DefaultChannelPipeline.java:901)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe$7.run(AbstractChannel.java:813)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:174)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:167)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasksFrom(SingleThreadEventExecutor.java:426)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:375)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.confirmShutdown(SingleThreadEventExecutor.java:763)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:596)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+26/12/16 07:39:03 ERROR TransportResponseHandler: Still have 1 requests outstanding when connection from /192.168.65.1:26121 is closed
+java.util.concurrent.RejectedExecutionException: Task scala.concurrent.impl.CallbackRunnable@5372b729 rejected from java.util.concurrent.ThreadPoolExecutor@3929352d[Terminated, pool size = 61, active threads = 0, queued tasks = 0, completed tasks = 225]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2065)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:833)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1365)
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+	at scala.concurrent.Promise.complete(Promise.scala:53)
+	at scala.concurrent.Promise.complete$(Promise.scala:52)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+	at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99)
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+	at scala.concurrent.Promise.complete(Promise.scala:53)
+	at scala.concurrent.Promise.complete$(Promise.scala:52)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+	at scala.concurrent.BatchingExecutor$Batch.processBatch$1(BatchingExecutor.scala:67)
+	at scala.concurrent.BatchingExecutor$Batch.$anonfun$run$1(BatchingExecutor.scala:82)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:85)
+	at scala.concurrent.BatchingExecutor$Batch.run(BatchingExecutor.scala:59)
+	at scala.concurrent.Future$InternalCallbackExecutor$.unbatchedExecute(Future.scala:875)
+	at scala.concurrent.BatchingExecutor.execute(BatchingExecutor.scala:110)
+	at scala.concurrent.BatchingExecutor.execute$(BatchingExecutor.scala:107)
+	at scala.concurrent.Future$InternalCallbackExecutor$.execute(Future.scala:873)
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+	at scala.concurrent.Promise.tryFailure(Promise.scala:112)
+	at scala.concurrent.Promise.tryFailure$(Promise.scala:112)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryFailure(Promise.scala:187)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.org$apache$spark$rpc$netty$NettyRpcEnv$$onFailure$1(NettyRpcEnv.scala:214)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$6(NettyRpcEnv.scala:245)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$6$adapted(NettyRpcEnv.scala:245)
+	at org.apache.spark.rpc.netty.RpcOutboxMessage.onFailure(Outbox.scala:86)
+	at org.apache.spark.network.client.TransportResponseHandler.failOutstandingRequests(TransportResponseHandler.java:118)
+	at org.apache.spark.network.client.TransportResponseHandler.channelInactive(TransportResponseHandler.java:147)
+	at org.apache.spark.network.server.TransportChannelHandler.channelInactive(TransportChannelHandler.java:117)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:305)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelInactive(ChannelInboundHandlerAdapter.java:81)
+	at io.netty.handler.timeout.IdleStateHandler.channelInactive(IdleStateHandler.java:277)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:303)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelInactive(ChannelInboundHandlerAdapter.java:81)
+	at org.apache.spark.network.util.TransportFrameDecoder.channelInactive(TransportFrameDecoder.java:225)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:305)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelInactive(DefaultChannelPipeline.java:1405)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:301)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelInactive(DefaultChannelPipeline.java:901)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe$7.run(AbstractChannel.java:813)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:174)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:167)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasksFrom(SingleThreadEventExecutor.java:426)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:375)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.confirmShutdown(SingleThreadEventExecutor.java:763)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:596)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+java.util.concurrent.RejectedExecutionException: Task scala.concurrent.impl.CallbackRunnable@453be08b rejected from java.util.concurrent.ThreadPoolExecutor@3929352d[Shutting down, pool size = 78, active threads = 0, queued tasks = 0, completed tasks = 225]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2065)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:833)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1365)
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+	at scala.concurrent.Promise.complete(Promise.scala:53)
+	at scala.concurrent.Promise.complete$(Promise.scala:52)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+	at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99)
+	at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+	at scala.concurrent.Promise.complete(Promise.scala:53)
+	at scala.concurrent.Promise.complete$(Promise.scala:52)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+	at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+	at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+	at scala.concurrent.BatchingExecutor$Batch.processBatch$1(BatchingExecutor.scala:67)
+	at scala.concurrent.BatchingExecutor$Batch.$anonfun$run$1(BatchingExecutor.scala:82)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:85)
+	at scala.concurrent.BatchingExecutor$Batch.run(BatchingExecutor.scala:59)
+	at scala.concurrent.Future$InternalCallbackExecutor$.unbatchedExecute(Future.scala:875)
+	at scala.concurrent.BatchingExecutor.execute(BatchingExecutor.scala:110)
+	at scala.concurrent.BatchingExecutor.execute$(BatchingExecutor.scala:107)
+	at scala.concurrent.Future$InternalCallbackExecutor$.execute(Future.scala:873)
+	at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+	at scala.concurrent.Promise.tryFailure(Promise.scala:112)
+	at scala.concurrent.Promise.tryFailure$(Promise.scala:112)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryFailure(Promise.scala:187)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.org$apache$spark$rpc$netty$NettyRpcEnv$$onFailure$1(NettyRpcEnv.scala:214)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$6(NettyRpcEnv.scala:245)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$6$adapted(NettyRpcEnv.scala:245)
+	at org.apache.spark.rpc.netty.RpcOutboxMessage.onFailure(Outbox.scala:86)
+	at org.apache.spark.network.client.TransportResponseHandler.failOutstandingRequests(TransportResponseHandler.java:118)
+	at org.apache.spark.network.client.TransportResponseHandler.channelInactive(TransportResponseHandler.java:147)
+	at org.apache.spark.network.server.TransportChannelHandler.channelInactive(TransportChannelHandler.java:117)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:305)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelInactive(ChannelInboundHandlerAdapter.java:81)
+	at io.netty.handler.timeout.IdleStateHandler.channelInactive(IdleStateHandler.java:277)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:303)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelInactive(ChannelInboundHandlerAdapter.java:81)
+	at org.apache.spark.network.util.TransportFrameDecoder.channelInactive(TransportFrameDecoder.java:225)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:305)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelInactive(DefaultChannelPipeline.java:1405)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:301)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:281)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelInactive(DefaultChannelPipeline.java:901)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe$7.run(AbstractChannel.java:813)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:174)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:167)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasksFrom(SingleThreadEventExecutor.java:426)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:375)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.confirmShutdown(SingleThreadEventExecutor.java:763)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:596)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+✔ 06_silver: 1224s
+▶ 07_gold
+26/12/16 07:39:05 INFO SparkContext: Running Spark version 3.5.3
+26/12/16 07:39:05 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/16 07:39:05 INFO SparkContext: Java version 17.0.12
+26/12/16 07:39:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 07:39:05 INFO ResourceUtils: ==============================================================
+26/12/16 07:39:05 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 07:39:05 INFO ResourceUtils: ==============================================================
+26/12/16 07:39:05 INFO SparkContext: Submitted application: gold
+26/12/16 07:39:05 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 07:39:05 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 07:39:05 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 07:39:05 INFO SecurityManager: Changing view acls to: root
+26/12/16 07:39:05 INFO SecurityManager: Changing modify acls to: root
+26/12/16 07:39:05 INFO SecurityManager: Changing view acls groups to: 
+26/12/16 07:39:05 INFO SecurityManager: Changing modify acls groups to: 
+26/12/16 07:39:05 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/16 07:39:05 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/16 07:39:05 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 07:39:05 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 07:39:05 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 07:39:05 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 07:39:05 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 07:39:05 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-4440f628-502f-43b7-bc7c-95e1e3524706
+26/12/16 07:39:05 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/16 07:39:05 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 07:39:05 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 07:39:05 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 07:39:05 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/16 07:39:05 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.6:7077 after 11 ms (0 ms spent in bootstraps)
+26/12/16 07:39:05 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261216073905-0003
+26/12/16 07:39:05 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216073905-0003/0 on worker-20261216070250-spark-worker-3-7078 (spark-worker-3:7078) with 2 core(s)
+26/12/16 07:39:05 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216073905-0003/0 on hostPort spark-worker-3:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:39:05 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216073905-0003/1 on worker-20261216070109-spark-worker-2-7078 (spark-worker-2:7078) with 2 core(s)
+26/12/16 07:39:05 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216073905-0003/1 on hostPort spark-worker-2:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:39:05 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216073905-0003/2 on worker-20261216070311-spark-worker-1-7078 (spark-worker-1:7078) with 2 core(s)
+26/12/16 07:39:05 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216073905-0003/2 on hostPort spark-worker-1:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:39:05 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/16 07:39:05 INFO NettyBlockTransferService: Server created on spark-master 0.0.0.0:7079
+26/12/16 07:39:05 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 07:39:05 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:39:05 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:7079 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:39:05 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:39:05 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:39:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216073905-0003/0 is now RUNNING
+26/12/16 07:39:06 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/16 07:39:06 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216073905-0003/1 is now RUNNING
+26/12/16 07:39:06 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/16 07:39:11 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[GOLD] daily_summary: 366 dòng
+[GOLD] hourly_demand: 168 dòng
+[GOLD] zone_revenue: 262 dòng
+[GOLD] top_routes: 200 dòng
+[GOLD] payment_monthly: 60 dòng
+✔ 07_gold: 182s
+▶ 08_report
+26/12/16 07:42:07 INFO SparkContext: Running Spark version 3.5.3
+26/12/16 07:42:07 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/16 07:42:07 INFO SparkContext: Java version 17.0.12
+26/12/16 07:42:07 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 07:42:07 INFO ResourceUtils: ==============================================================
+26/12/16 07:42:07 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 07:42:07 INFO ResourceUtils: ==============================================================
+26/12/16 07:42:07 INFO SparkContext: Submitted application: report
+26/12/16 07:42:07 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 07:42:07 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 07:42:07 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 07:42:07 INFO SecurityManager: Changing view acls to: root
+26/12/16 07:42:07 INFO SecurityManager: Changing modify acls to: root
+26/12/16 07:42:07 INFO SecurityManager: Changing view acls groups to: 
+26/12/16 07:42:07 INFO SecurityManager: Changing modify acls groups to: 
+26/12/16 07:42:07 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/16 07:42:07 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/16 07:42:07 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 07:42:07 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 07:42:07 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 07:42:07 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 07:42:07 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 07:42:07 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-5bd87c58-9bda-480d-b92b-cfb531ac6a68
+26/12/16 07:42:07 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/16 07:42:07 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 07:42:07 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 07:42:07 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 07:42:07 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/16 07:42:07 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.6:7077 after 12 ms (0 ms spent in bootstraps)
+26/12/16 07:42:07 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261216074207-0004
+26/12/16 07:42:07 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216074207-0004/0 on worker-20261216070250-spark-worker-3-7078 (spark-worker-3:7078) with 2 core(s)
+26/12/16 07:42:07 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216074207-0004/0 on hostPort spark-worker-3:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:42:07 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/16 07:42:07 INFO NettyBlockTransferService: Server created on spark-master 0.0.0.0:7079
+26/12/16 07:42:07 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 07:42:07 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216074207-0004/1 on worker-20261216070109-spark-worker-2-7078 (spark-worker-2:7078) with 2 core(s)
+26/12/16 07:42:07 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216074207-0004/1 on hostPort spark-worker-2:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:42:07 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261216074207-0004/2 on worker-20261216070311-spark-worker-1-7078 (spark-worker-1:7078) with 2 core(s)
+26/12/16 07:42:07 INFO StandaloneSchedulerBackend: Granted executor ID app-20261216074207-0004/2 on hostPort spark-worker-1:7078 with 2 core(s), 2.0 GiB RAM
+26/12/16 07:42:07 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:42:07 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:7079 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:42:07 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:42:07 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 7079, None)
+26/12/16 07:42:07 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216074207-0004/2 is now RUNNING
+26/12/16 07:42:07 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216074207-0004/0 is now RUNNING
+26/12/16 07:42:08 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/16 07:42:08 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261216074207-0004/1 is now RUNNING
+26/12/16 07:42:08 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
++--------+---------------+--------+
+|layer   |table_name     |rows    |
++--------+---------------+--------+
+|1_bronze|trips_batch    |38205096|
+|1_bronze|trips_kafka    |2964624 |
+|2_silver|trips_clean    |39176669|
+|2_silver|trips_rejected |1993048 |
+|3_gold  |daily_summary  |366     |
+|3_gold  |hourly_demand  |168     |
+|3_gold  |payment_monthly|60      |
+|3_gold  |top_routes     |200     |
+|3_gold  |zone_revenue   |262     |
++--------+---------------+--------+
+
+✔ 08_report: 28s
+▶ 09_register_hive
+Connecting to jdbc:hive2://localhost:10000
+Connected to: Spark SQL (version 3.5.3)
+Driver: Hive JDBC (version 2.3.9)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+0: jdbc:hive2://localhost:10000> -- Đăng ký các bảng Gold/Silver (Parquet ngoài) vào metastore để truy vấn bằng HiveQL qua beeline/JDBC
+0: jdbc:hive2://localhost:10000> CREATE DATABASE IF NOT EXISTS nyc;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.158 seconds)
+0: jdbc:hive2://localhost:10000> USE nyc;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.015 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS daily_summary;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.04 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS hourly_demand;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.014 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS zone_revenue;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.014 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS top_routes;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.016 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS payment_monthly;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.017 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS pipeline_counts;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.015 seconds)
+0: jdbc:hive2://localhost:10000> DROP TABLE IF EXISTS dq_summary;
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.018 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> CREATE TABLE daily_summary    USING parquet LOCATION 's3a://lake/gold/daily_summary';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (1.099 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE hourly_demand    USING parquet LOCATION 's3a://lake/gold/hourly_demand';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.117 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE zone_revenue     USING parquet LOCATION 's3a://lake/gold/zone_revenue';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.137 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE top_routes       USING parquet LOCATION 's3a://lake/gold/top_routes';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.076 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE payment_monthly  USING parquet LOCATION 's3a://lake/gold/payment_monthly';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.073 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE pipeline_counts  USING parquet LOCATION 's3a://lake/gold/pipeline_counts';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.075 seconds)
+0: jdbc:hive2://localhost:10000> CREATE TABLE dq_summary       USING parquet LOCATION 's3a://lake/silver/dq_summary';
++---------+
+| Result  |
++---------+
++---------+
+No rows selected (0.108 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> SHOW TABLES;
++------------+------------------+--------------+
+| namespace  |    tableName     | isTemporary  |
++------------+------------------+--------------+
+| nyc        | daily_summary    | false        |
+| nyc        | dq_summary       | false        |
+| nyc        | hourly_demand    | false        |
+| nyc        | payment_monthly  | false        |
+| nyc        | pipeline_counts  | false        |
+| nyc        | top_routes       | false        |
+| nyc        | zone_revenue     | false        |
++------------+------------------+--------------+
+7 rows selected (0.464 seconds)
+0: jdbc:hive2://localhost:10000> 
+0: jdbc:hive2://localhost:10000> Closing: 0: jdbc:hive2://localhost:10000
+✔ 09_register_hive: 3s
+
+XONG. Dashboard: http://localhost:8501 | Spark UI: http://localhost:8080 | MinIO: http://localhost:9001
+Thời gian từng bước (giây):
+01_up,18
+02_upload_data,1
+03_produce,47
+04_bronze_stream,143
+05_bronze_batch,440
+06_silver,1224
+07_gold,182
+08_report,28
+09_register_hive,3

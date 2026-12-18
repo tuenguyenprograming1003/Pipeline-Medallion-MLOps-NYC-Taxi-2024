@@ -1,0 +1,91 @@
+ Container mlflow Running 
+ Container mlflow-postgres Running 
+ Container mlflow-postgres Waiting 
+ Container mlflow-postgres Healthy 
+ Container mlflow Waiting 
+ Container mlflow Healthy 
+ Container nyc-taxi-minio-ml-run-84f69eea788b Creating 
+ Container nyc-taxi-minio-ml-run-84f69eea788b Created 
+2026/12/18 07:23:07 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+2026/12/18 07:23:07 INFO mlflow.tracking._tracking_service.client: 🏃 View run baseline_same_hour_last_week at: http://mlflow:5000/#/experiments/1/runs/c412400cebd1450d9d09557b656135a7.
+2026/12/18 07:23:07 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/1.
+2026/12/18 07:23:07 INFO mlflow.tracking._tracking_service.client: 🏃 View run baseline_mean_same_hour_4_weeks at: http://mlflow:5000/#/experiments/1/runs/e6935f5cd09e4997a26ffc17f65530df.
+2026/12/18 07:23:07 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/1.
+2026/12/18 07:23:13 INFO mlflow.tracking._tracking_service.client: 🏃 View run gbm_hourly_forecaster at: http://mlflow:5000/#/experiments/1/runs/01795e4ec539431e963c48f8c4d7c2ae.
+2026/12/18 07:23:13 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/1.
+Registered model 'taxi-demand-forecaster' already exists. Creating a new version of this model...
+2026/12/18 07:23:13 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: taxi-demand-forecaster, version 4
+Created version '4' of model 'taxi-demand-forecaster'.
+2026/12/18 07:23:37 INFO mlflow.tracking._tracking_service.client: 🏃 View run baseline_linear_distance at: http://mlflow:5000/#/experiments/2/runs/966b02914e764ff496cbf4312f6bae33.
+2026/12/18 07:23:37 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/2.
+2026/12/18 07:23:52 INFO mlflow.tracking._tracking_service.client: 🏃 View run gbm_fare_regressor at: http://mlflow:5000/#/experiments/2/runs/75572fa2743549d08ac62929289a2f8c.
+2026/12/18 07:23:52 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/2.
+Registered model 'taxi-fare-regressor' already exists. Creating a new version of this model...
+2026/12/18 07:23:52 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: taxi-fare-regressor, version 3
+Created version '3' of model 'taxi-fare-regressor'.
+2026/12/18 07:23:52 INFO mlflow.tracking._tracking_service.client: 🏃 View run baseline_mean_tip_pct at: http://mlflow:5000/#/experiments/2/runs/06529c35bd8f4465a0f1ff5b522fda47.
+2026/12/18 07:23:52 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/2.
+2026/12/18 07:24:01 INFO mlflow.tracking._tracking_service.client: 🏃 View run gbm_tip_regressor at: http://mlflow:5000/#/experiments/2/runs/545ef794f47b47d3b104ec1b08369e2e.
+2026/12/18 07:24:01 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/2.
+Registered model 'taxi-tip-regressor' already exists. Creating a new version of this model...
+2026/12/18 07:24:01 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: taxi-tip-regressor, version 3
+Created version '3' of model 'taxi-tip-regressor'.
+2026/12/18 07:24:02 INFO mlflow.tracking._tracking_service.client: 🏃 View run trip_estimator_serving at: http://mlflow:5000/#/experiments/2/runs/06f92943aa0647c9a3b51341e594db0d.
+2026/12/18 07:24:02 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/2.
+Registered model 'taxi-trip-estimator' already exists. Creating a new version of this model...
+2026/12/18 07:24:02 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: taxi-trip-estimator, version 3
+Created version '3' of model 'taxi-trip-estimator'.
+2026/12/18 07:24:08 INFO mlflow.tracking._tracking_service.client: 🏃 View run isolation_forest at: http://mlflow:5000/#/experiments/3/runs/3a70403b5b9c4d69b5dcf333e788a086.
+2026/12/18 07:24:08 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/3.
+Registered model 'taxi-anomaly-detector' already exists. Creating a new version of this model...
+2026/12/18 07:24:08 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: taxi-anomaly-detector, version 3
+Created version '3' of model 'taxi-anomaly-detector'.
+MLflow: http://mlflow:5000 | Lake: s3://lake
+
+=== Bài 1: dự báo số chuyến theo giờ ===
+  khoảng thời gian trong Silver: 2024-01-01 00:00:00 -> 2024-12-31 23:00:00
+  8,784 giờ lịch sử; train 6,672 giờ, test 1,440 giờ (từ 2024-11-02); dự báo 168 giờ tiếp theo
+  baseline_same_hour_last_week: MAE 933, WAPE 19.7%
+  baseline_mean_same_hour_4_weeks: MAE 794, WAPE 16.8%
+  gbm_hourly_forecaster: MAE 733, WAPE 15.5% (bỏ ngày quanh lễ: 13.0%), R2 0.861
+  [registry] taxi-demand-forecaster v4: wape_pct=15.49 (champion cũ: 15.4904) -> giữ champion cũ
+  [gold] ml_forecast: 1,608 dòng
+  Silver có 39,176,669 chuyến; lấy mẫu xấp xỉ 1,000,000 chuyến (k=256/10000)
+
+=== Bài 2: ước tính cước và tip ===
+  train 820,854, test 176,788 chuyến (tháng cuối: 2024-11, 2024-12)
+  cước: baseline MAE $3.66 R2 0.867 -> GBM MAE $2.44 R2 0.936
+  [registry] taxi-fare-regressor v3: mae=2.438 (champion cũ: 2.4382) -> giữ champion cũ
+  [gold] ml_fare_eval: 3,000 dòng
+  tip: baseline MAE 7.82 điểm %, R2 -0.000 -> GBM MAE 6.83, R2 0.238 (tip khó đoán: hầu hết khách chọn mức tip mặc định)
+  [registry] taxi-tip-regressor v3: mae=6.825 (champion cũ: 6.8255) -> giữ champion cũ
+  [registry] taxi-trip-estimator v3: fare_mae=2.438 (champion cũ: 2.4382) -> giữ champion cũ
+
+=== Bài 3: phát hiện chuyến bất thường ===
+  train 200,000, test 177,691 (tháng cuối: 2024-11, 2024-12); gắn cờ 1.21% chuyến kiểm tra
+  kiểm chứng chèn 1000 bất thường: AUC 0.963, recall 17.3%, tỉ lệ cờ nhầm 1.26%
+  [registry] taxi-anomaly-detector v3: injected_auc=0.9627 (champion cũ: 0.9627) -> giữ champion cũ
+  [gold] ml_anomalies: 300 dòng
+  [gold] ml_anomaly_hourly: 24 dòng
+  [gold] ml_anomaly_zone: 30 dòng
+  [gold] ml_anomaly_reason: 8 dòng
+  [gold] ml_metrics: 43 dòng
+  [gold] ml_importance: 29 dòng
+
+XONG sau 66 giây. Giao diện MLflow: http://localhost:5000

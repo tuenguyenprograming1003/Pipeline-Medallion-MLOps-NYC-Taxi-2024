@@ -1,0 +1,17 @@
+ Container spark-master Running 
+ Container minio Running 
+ Container kafka Running 
+ Container spark-master Waiting 
+ Container minio Waiting 
+ Container kafka Waiting 
+ Container minio Healthy 
+ Container kafka Healthy 
+ Container spark-master Healthy 
+ Container kafka Running 
+ Container kafka Waiting 
+ Container kafka Healthy 
+ Container taxi-live-producer Creating 
+ Container taxi-live-producer Created 
+Đã chạy LIVE: producer 100 msg/s; Spark 4 core, Gold live mỗi 30s.
+Lưu ý: khi LIVE đang chạy, các job lô (silver, gold...) sẽ phải chờ core. Dừng LIVE bằng ./run.sh live_stop trước khi chạy lại pipeline lô.
+Xem: ./run.sh live_status | Dashboard trang 'Trực tiếp': http://localhost:8501 | Spark UI: http://localhost:8080
