@@ -7,33 +7,48 @@ Parquet (tháng 04-12) ── nạp batch ─────────┘        
                                               Spark SQL ─▶ GOLD ─▶ Spark Thrift Server (beeline/HiveQL) + Dashboard
 ```
 
-Tất cả dữ liệu nằm trên ổ ngoài `/Volumes/DucTue1/nyc_taxi/`:
+## Clone và chạy
+
+```bash
+git clone https://github.com/tuenguyenprograming1003/Pipeline-Medallion-MLOps-NYC-Taxi-2024.git
+cd Pipeline-Medallion-MLOps-NYC-Taxi-2024
+cp .env.example .env        # rồi sửa .env (xem bên dưới)
+```
+
+Cấu trúc thư mục mong đợi (thư mục `data/` và `minio/` nằm CÙNG CẤP với thư mục dự án, theo `DATA_DIR=../data` và `MINIO_DIR=../minio`):
 
 ```
 nyc_taxi/
-├── data/      12 file parquet + taxi_zone_lookup.csv (đã tải)
-├── lake/      bronze/ silver/ gold/ _checkpoints/   (pipeline tự tạo)
-└── pipeline/  thư mục này
+├── data/      12 file yellow_tripdata_2024-01..12.parquet + taxi_zone_lookup.csv (tự tải, repo không chứa)
+├── minio/     dữ liệu MinIO (tự tạo khi chạy)
+└── <thư mục repo vừa clone>/
 ```
 
 ## 1. Cài đặt một lần
 
-1. Docker Desktop → Settings → **Resources**: Memory **12 GB**, CPUs **≥ 6**, Swap 2 GB. Apply & Restart.
-2. Docker Desktop → Settings → Resources → **File sharing**: đảm bảo `/Volumes` được chia sẻ.
-3. Cần file `data/taxi_zone_lookup.csv` (nếu chưa có):
-   `curl -L -o /Volumes/DucTue1/nyc_taxi/data/taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv`
-4. Kiểm tra định dạng ổ: `diskutil info /Volumes/DucTue1 | grep "File System"`. APFS hoặc HFS+ thì tốt nhất; exFAT vẫn chạy được nhưng nếu Spark báo lỗi quyền/lock thì đổi `LAKE_DIR` trong `.env` sang thư mục trên ổ trong của Mac.
+1. Docker Desktop (hoặc Docker Engine + Compose v2). Cấp RAM **12 GB**, CPU **>= 6**, Swap 2 GB. Trên macOS nhớ chia sẻ ổ chứa `data/` và `minio/` trong Settings > Resources > File sharing.
+2. Tải dữ liệu NYC TLC Yellow Taxi 2024 (12 file Parquet) từ trang https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page vào `data/`, và bảng khu vực:
+   `curl -L -o ../data/taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv`
+3. Sửa `.env`:
+   - Chạy một máy: bỏ qua các dòng `MASTER_IP`/`WORKER*_IP` (chỉ cần cho chế độ cụm nhiều máy, xem `README-CLUSTER.md`).
+   - Đổi `MINIO_PASSWORD`.
+   - `ALL_MONTHS` và `STREAM_MONTHS` mặc định chỉ xử lý vài tháng để chạy thử; muốn đủ cả năm đặt `ALL_MONTHS="01 02 03 04 05 06 07 08 09 10 11 12"` và `STREAM_MONTHS="01 02 03"` (hoặc theo ý bạn).
+   - Máy ít RAM: giảm `EXECUTOR_MEMORY` (ví dụ 2g) và `TOTAL_CORES`.
 
-Giải nén và chạy:
+Chạy toàn bộ:
 
 ```bash
-unzip ~/Downloads/nyc_taxi_pipeline.zip -d /Volumes/DucTue1/nyc_taxi/
-cd /Volumes/DucTue1/nyc_taxi/pipeline
 chmod +x run.sh
-./run.sh all
+./run.sh all          # pipeline dữ liệu: Kafka -> Bronze -> Silver -> Gold -> Hive
+./run.sh ml_up        # MLflow + Postgres (cổng 5050)
+./run.sh ml_train     # huấn luyện 3 bài toán, đăng ký Registry
+./run.sh ml_serve     # ml-serve (cổng 5001) cho tab "Dự đoán"
+./run.sh ml_scheduler_up   # tự huấn luyện lại hàng tuần (Chủ nhật 02:00 giờ Việt Nam)
 ```
 
-`./run.sh all` sẽ: reset lake → bật container → producer đẩy tháng 01-03 vào Kafka → Bronze streaming → Bronze batch (tháng 04-12) → Silver → Gold → báo cáo số dòng → đăng ký bảng Hive. Thời gian từng bước được lưu ở `logs/timings.csv`.
+`./run.sh all` sẽ reset lake, bật container, producer đẩy dữ liệu vào Kafka, Bronze streaming và batch, Silver, Gold, báo cáo số dòng, đăng ký bảng Hive. Thời gian từng bước lưu ở `logs/timings.csv`. Thứ tự các lệnh ML có thể khác tùy bản; xem `./run.sh` để biết đủ lệnh, và `docs/ML-AUTO.md`, `docs/ML-RUNLOG.md` cho phần MLOps.
+
+Lưu ý: `./run.sh all` và `reset` xóa dữ liệu lake cũ. Dashboard: http://localhost:8501, MLflow: http://localhost:5050.
 
 ## 2. Chạy từng bước (để chụp ảnh báo cáo)
 
@@ -44,7 +59,7 @@ chmod +x run.sh
 | `./run.sh bronze` | Spark đọc Kafka → ghi Bronze |
 | `./run.sh bronze_batch` | Nạp các tháng còn lại thẳng vào Bronze |
 | `./run.sh silver` | Parse, làm sạch, DQ gate, khử trùng |
-| `./run.sh gold` | Spark SQL tạo 5 bảng Gold |
+| `./run.sh gold` | Spark SQL tạo các bảng Gold |
 | `./run.sh report` | Đếm số dòng từng lớp |
 | `./run.sh register` | Đăng ký bảng Gold vào metastore (Hive SQL) |
 | `./run.sh demo` | Chạy 7 truy vấn mẫu bằng beeline |
