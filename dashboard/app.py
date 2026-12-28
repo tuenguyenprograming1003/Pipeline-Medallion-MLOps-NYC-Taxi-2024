@@ -8,6 +8,7 @@ import streamlit as st
 
 # ---------------------------------------------------------------- cấu hình
 LAKE = os.environ.get("LAKE_URI", "/lake")
+DATA = os.environ.get("DATA_URI", "s3://data" if LAKE.startswith("s3://") else "")  # bucket dữ liệu gốc
 S3_ENDPOINT = os.environ.get("S3_ENDPOINT", "")
 S3_KEY = os.environ.get("S3_KEY", "")
 S3_SECRET = os.environ.get("S3_SECRET", "")
@@ -22,7 +23,7 @@ BG, SURFACE, INK, INK2, GRID = "#ffffff", "#f6f7f9", "#17171a", "#66666d", "rgba
 BOROUGH_COLOR = {}  # màu theo thực thể (borough), không theo thứ hạng
 DOW_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 DOW_VN = {"Mon": "Thứ Hai", "Tue": "Thứ Ba", "Wed": "Thứ Tư", "Thu": "Thứ Năm", "Fri": "Thứ Sáu", "Sat": "Thứ Bảy", "Sun": "Chủ nhật"}
-PAGES = ["Trang chào", "Tổng quan", "Nhu cầu theo giờ", "Khu vực và tuyến", "Thanh toán", "Phân tích mở rộng", "Dự đoán", "Chất lượng dữ liệu", "Trực tiếp (Kafka)"]
+PAGES = ["Trang chào", "Tổng quan", "Nhu cầu theo giờ", "Khu vực và tuyến", "Thanh toán", "Phân tích mở rộng", "Dự đoán", "Chất lượng dữ liệu", "Kho dữ liệu (MinIO)", "Trực tiếp (Kafka)"]
 FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 
 st.set_page_config(page_title="NYC Taxi 2024", layout="wide")
@@ -210,6 +211,55 @@ def load(layer: str, table: str) -> pd.DataFrame | None:
         return None
 
 
+# ---- trang Kho dữ liệu: duyệt bảng trong MinIO (chỉ đọc)
+def q_ident(name: str) -> str:
+    return '"' + name.replace('"', '""') + '"'
+
+
+def q_str(text: str) -> str:
+    return "'" + text.replace("'", "''") + "'"
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def lake_catalog() -> dict:
+    """{tầng: {bảng: (mẫu đường dẫn, số file)}}. Lake gom theo <tầng>/<bảng>, bucket dữ liệu gốc thì mỗi file là một bảng."""
+    con, found = connect(), {}
+    for (f,) in con.execute("SELECT file FROM glob(?) ORDER BY file", [f"{LAKE}/**/*.parquet"]).fetchall():
+        parts = f[len(LAKE):].strip("/").split("/")
+        if len(parts) < 3 or any(x.startswith("_") for x in parts):  # bỏ _checkpoints, _temporary, _spark_metadata
+            continue
+        tables = found.setdefault(parts[0], {})
+        tables[parts[1]] = (f"{LAKE}/{parts[0]}/{parts[1]}/**/*.parquet", tables.get(parts[1], ("", 0))[1] + 1)
+    out = {k: found[k] for k in sorted(found, key=lambda k: (["bronze", "silver", "gold"].index(k) if k in ("bronze", "silver", "gold") else 9, k))}
+    if DATA:
+        for (f,) in con.execute("SELECT file FROM glob(?) ORDER BY file", [f"{DATA}/*"]).fetchall():
+            if f.endswith((".parquet", ".csv")):
+                out.setdefault("data", {})[f.rsplit("/", 1)[-1]] = (f, 1)
+    return out
+
+
+def table_source(path: str) -> str:
+    if path.endswith(".csv"):
+        return f"read_csv_auto({q_str(path)})"
+    return f"read_parquet({q_str(path)}, hive_partitioning=true, union_by_name=true)"
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def table_schema(path: str) -> pd.DataFrame:
+    return connect().execute(f"DESCRIBE SELECT * FROM {table_source(path)}").df()[["column_name", "column_type"]]
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def table_count(path: str, where: str = "", params: tuple = ()) -> int:
+    return connect().execute(f"SELECT count(*) FROM {table_source(path)} {where}", list(params)).fetchone()[0]
+
+
+@st.cache_data(ttl=60, show_spinner=False, max_entries=50)
+def table_rows(path: str, cols: tuple, where: str, params: tuple, order: str, limit: int, offset: int) -> pd.DataFrame:
+    sel_cols = ", ".join(q_ident(c) for c in cols)
+    return connect().execute(f"SELECT {sel_cols} FROM {table_source(path)} {where} {order} LIMIT {int(limit)} OFFSET {int(offset)}", list(params)).df()
+
+
 def fmt(n: float) -> str:
     """Số lớn gọn: 39,2 triệu / 1,02 tỷ."""
     if abs(n) >= 1e9:
@@ -389,10 +439,10 @@ with st.sidebar:
         st.cache_data.clear()
         st.rerun()
 
-NAV = {"Nhu cầu theo giờ": "Theo giờ", "Khu vực và tuyến": "Khu vực", "Phân tích mở rộng": "Mở rộng", "Dự đoán": "Dự đoán", "Chất lượng dữ liệu": "Chất lượng", "Trực tiếp (Kafka)": "Trực tiếp"}
+NAV = {"Nhu cầu theo giờ": "Theo giờ", "Khu vực và tuyến": "Khu vực", "Phân tích mở rộng": "Mở rộng", "Dự đoán": "Dự đoán", "Chất lượng dữ liệu": "Chất lượng", "Kho dữ liệu (MinIO)": "Kho MinIO", "Trực tiếp (Kafka)": "Trực tiếp"}
 page = st.radio("Trang", PAGES, horizontal=True, label_visibility="collapsed", key="page_nav", format_func=lambda p: NAV.get(p, p))
 
-if page != "Trực tiếp (Kafka)":
+if page not in ("Trực tiếp (Kafka)", "Kho dữ liệu (MinIO)"):  # hai trang này không cần Gold
     if not has_hist:
         st.title("NYC Yellow Taxi 2024")
         callout("Chưa có dữ liệu Gold. Chạy `./run.sh gold` rồi tải lại trang.")
@@ -1190,6 +1240,80 @@ elif page == "Chất lượng dữ liệu":
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
     table(cc, [("layer", "Tầng", "text"), ("table_name", "Bảng", "text"), ("rows", "Số dòng", "int")])
 
+
+# ================================================================ KHO DỮ LIỆU (MINIO)
+elif page == "Kho dữ liệu (MinIO)":
+    import html as _html
+
+    st.title("Kho dữ liệu (MinIO)")
+    note("Xem trực tiếp các bảng đang lưu trong MinIO: Bronze, Silver, Gold và dữ liệu gốc. Trang chỉ đọc, không sửa hay xóa dữ liệu.")
+    try:
+        with st.spinner("Đang đọc danh sách bảng"):
+            catalog = lake_catalog()
+    except duckdb.Error as e:
+        callout_warn(f"Không đọc được MinIO. Kiểm tra container minio đang chạy.<br>{_html.escape(str(e))}")
+        st.stop()
+    if not catalog:
+        callout("MinIO chưa có bảng nào. Chạy `./run.sh all` để nạp dữ liệu.")
+        st.stop()
+
+    LAYER_VN = {"bronze": "Bronze (dữ liệu thô)", "silver": "Silver (đã làm sạch)", "gold": "Gold (tổng hợp)", "data": "Dữ liệu gốc (bucket data)"}
+    c1, c2, c3 = st.columns([2, 3, 1])
+    layer = c1.selectbox("Tầng", list(catalog), format_func=lambda k: LAYER_VN.get(k, k), key="mn_layer")
+    tname = c2.selectbox("Bảng", list(catalog[layer]), key=f"mn_table_{layer}")
+    size = c3.selectbox("Số dòng mỗi trang", [50, 100, 500, 1000], index=1, key="mn_size")
+    path, n_files = catalog[layer][tname]
+    tkey = f"{layer}/{tname}"
+
+    try:
+        with st.spinner("Đang đọc bảng"):
+            schema = table_schema(path)
+            total = table_count(path)
+        types = dict(zip(schema["column_name"], schema["column_type"]))
+        meter([mi("Số dòng", total, color=ACCENT_TILE), mi("Số cột", len(types)), mi("Số file", n_files)], animate=False)
+        st.caption(f"Đường dẫn: {path}")
+
+        with st.expander("Cấu trúc bảng"):
+            table(schema, [("column_name", "Cột", "text"), ("column_type", "Kiểu dữ liệu", "text")])
+
+        cols = st.multiselect("Cột hiển thị (để trống là tất cả)", list(types), key=f"mn_cols_{tkey}") or list(types)
+        f1, f2, f3, f4, f5 = st.columns([2, 1.3, 2, 2, 1.3])
+        fcol = f1.selectbox("Lọc theo cột", [None, *types], format_func=lambda c: "Không lọc" if c is None else c, key=f"mn_fcol_{tkey}")
+        op = f2.selectbox("Điều kiện", ["=", "!=", ">", ">=", "<", "<=", "chứa", "rỗng", "không rỗng"], disabled=fcol is None, key=f"mn_op_{tkey}")
+        val = f3.text_input("Giá trị", disabled=fcol is None or op in ("rỗng", "không rỗng"), key=f"mn_val_{tkey}")
+        scol = f4.selectbox("Sắp xếp theo", [None, *types], format_func=lambda c: "Thứ tự gốc" if c is None else c, key=f"mn_scol_{tkey}")
+        sdir = f5.selectbox("Chiều", ["Tăng dần", "Giảm dần"], disabled=scol is None, key=f"mn_sdir_{tkey}")
+
+        # tên cột lấy từ schema, giá trị người dùng nhập luôn truyền bằng tham số
+        where, params = "", ()
+        if fcol is not None:
+            if op in ("rỗng", "không rỗng"):
+                where = f"WHERE {q_ident(fcol)} IS {'NOT ' if op == 'không rỗng' else ''}NULL"
+            elif val.strip() and op == "chứa":
+                where, params = f"WHERE contains(lower(CAST({q_ident(fcol)} AS VARCHAR)), lower(?))", (val.strip(),)
+            elif val.strip():
+                if connect().execute(f"SELECT TRY_CAST(? AS {types[fcol]})", [val.strip()]).fetchone()[0] is None:
+                    callout_warn(f"Giá trị không hợp lệ với cột {_html.escape(fcol)} (kiểu {_html.escape(types[fcol])}).")
+                    st.stop()
+                where, params = f"WHERE {q_ident(fcol)} {op} CAST(? AS {types[fcol]})", (val.strip(),)
+        order = f"ORDER BY {q_ident(scol)} {'DESC' if sdir == 'Giảm dần' else 'ASC'} NULLS LAST" if scol is not None else ""
+
+        with st.spinner("Đang truy vấn MinIO"):
+            matched = table_count(path, where, params) if where else total
+        if not matched:
+            callout("Không có dòng nào khớp điều kiện lọc." if where else "Bảng đang rỗng.")
+            st.stop()
+        n_pages = (matched - 1) // size + 1
+        p1, p2 = st.columns([1, 5], vertical_alignment="bottom")
+        # khóa đổi theo điều kiện lọc nên số trang tự về 1 khi lọc khác đi
+        pg = p1.number_input("Trang số", min_value=1, max_value=n_pages, value=1, step=1, key=f"mn_pg_{tkey}_{size}_{where}_{params}_{order}")
+        start = (pg - 1) * size
+        p2.caption(f"Dòng {start + 1:,} đến {min(start + size, matched):,} trong {matched:,} dòng{' khớp điều kiện' if where else ''}, {n_pages:,} trang")
+        with st.spinner("Đang truy vấn MinIO"):
+            rows = table_rows(path, tuple(cols), where, params, order, size, start)
+        st.dataframe(rows, use_container_width=True, hide_index=True, height=520)
+    except duckdb.Error as e:
+        callout_warn(f"Không đọc được bảng {_html.escape(tname)}. Pipeline có thể đang ghi đè, hãy bấm Tải lại dữ liệu.<br>{_html.escape(str(e))}")
 
 # ================================================================ TRANG 6: LIVE
 else:

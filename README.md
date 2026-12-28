@@ -73,7 +73,7 @@ Chạy thử nhanh 1 tháng trước: `STREAM_MONTHS="01" ./run.sh all`.
 |---|---|
 | http://localhost:8080 | Spark Master: worker, ứng dụng đã chạy |
 | http://localhost:4040 | Spark UI của job đang chạy (stage, task) |
-| http://localhost:8501 | Dashboard (KPI, xu hướng, heatmap, top khu vực, DQ) |
+| http://localhost:8501 | Dashboard (KPI, xu hướng, heatmap, top khu vực, DQ, xem bảng trong MinIO ở tab "Kho MinIO") |
 | http://localhost:8089 | Kafka UI (chạy `docker compose --profile ui up -d kafka-ui`) |
 | `./run.sh demo` | Kết quả truy vấn Hive SQL qua beeline (cổng 10000) |
 
