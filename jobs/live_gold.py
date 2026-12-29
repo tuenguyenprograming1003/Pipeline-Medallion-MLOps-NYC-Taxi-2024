@@ -41,6 +41,14 @@ def refresh(spark, lake=LAKE, window_min=WINDOW_MIN):
           F.round(F.avg("fare_amount"), 2).alias("avg_fare"))
      .orderBy("minute").coalesce(1).write.mode("overwrite").parquet(f"{lake}/gold/live_minutely"))
 
+    # mốc 10 giây, chỉ 60 phút gần nhất: để biểu đồ live chuyển động rõ (điểm mới mỗi ~10s)
+    max_ts = clean.agg(F.max("pickup_ts")).first()[0]
+    recent60 = clean.filter(F.col("pickup_ts") >= F.lit(max_ts) - F.expr("INTERVAL 60 MINUTES"))
+    (recent60.withColumn("bucket", (F.unix_timestamp("pickup_ts") / 10).cast("long") * 10)
+     .withColumn("ts", F.timestamp_seconds("bucket"))
+     .groupBy("ts").agg(F.count("*").alias("trips"), F.round(F.sum("total_amount"), 2).alias("revenue"))
+     .orderBy("ts").coalesce(1).write.mode("overwrite").parquet(f"{lake}/gold/live_secondly"))
+
     last = clean.agg(F.max("pickup_ts")).first()[0]
     recent = clean.filter(F.col("pickup_ts") >= F.lit(last) - F.expr(f"INTERVAL {window_min} MINUTES"))
     zones_path = f"{lake}/silver/dim_zone"

@@ -160,7 +160,7 @@ body {{margin:0; background:transparent; font-family:'Inter',system-ui,sans-seri
 <script>
 const items = {json.dumps(items)};
 const animate = {str(animate).lower()} && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt = (v, d) => v.toLocaleString('en-US', {{minimumFractionDigits:d, maximumFractionDigits:d}});
+const fmt = (v, d) => v.toLocaleString('vi-VN', {{minimumFractionDigits:d, maximumFractionDigits:d}});
 const root = document.getElementById('m');
 items.forEach((it, i) => {{
   const c = document.createElement('div'); c.className = 'c';
@@ -326,7 +326,7 @@ svg {{width:196px; height:196px; flex:none; overflow:visible;}}
 <div class="leg" id="leg"></div></div></div>
 <script>
 const D = {json.dumps(data)}, TOTAL = {tot}, CL = {json.dumps(center_label)};
-const money = v => v >= 1e9 ? '$' + (v/1e9).toFixed(2) + ' tỷ' : v >= 1e6 ? '$' + (v/1e6).toFixed(1) + ' triệu' : '$' + Math.round(v).toLocaleString('en-US');
+const money = v => v >= 1e9 ? '$' + (v/1e9).toLocaleString('vi-VN', {{minimumFractionDigits:2, maximumFractionDigits:2}}) + ' tỷ' : v >= 1e6 ? '$' + (v/1e6).toLocaleString('vi-VN', {{minimumFractionDigits:1, maximumFractionDigits:1}}) + ' triệu' : '$' + Math.round(v).toLocaleString('vi-VN');
 const pct = p => p < 0.1 ? '<0,1%' : p.toFixed(1).replace('.', ',') + '%';
 const cx = 120, cy = 120, R = 104, r = 66, NS = 'http://www.w3.org/2000/svg';
 const pt = (rad, a) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)];
@@ -1332,11 +1332,13 @@ else:
     @st.fragment(run_every=10)
     def live_view():
         kpi, minutely, lzone = load_live("live_kpi"), load_live("live_minutely"), load_live("live_zone")
+        secondly = load_live("live_secondly")
         if kpi is None or kpi.empty:
             callout("Chưa có dữ liệu live. Chạy `./run.sh live_start`, chờ khoảng 2 đến 3 phút cho vòng Gold live đầu tiên.")
             return
         k = kpi.iloc[0]
         now = pd.Timestamp.now(tz="UTC").tz_localize(None)
+        TZ_VN = pd.Timedelta(hours=7)  # dữ liệu đóng dấu theo UTC; hiển thị theo giờ Việt Nam (UTC+7)
         lag = (now - pd.Timestamp(k["last_event_ts"])).total_seconds()
         age = (now - pd.Timestamp(k["updated_at"])).total_seconds()
         running = lag < 600
@@ -1353,13 +1355,26 @@ else:
                {"label": "Chuyến mỗi phút", "value": round(rate, 0), "decimals": 0, "unit": "", "sub": ""},
                {"label": "Độ trễ sự kiện cuối", "value": round(lag, 0), "decimals": 0, "unit": "giây", "sub": ""}], animate=False)
 
-        if minutely is not None and not minutely.empty:
-            m = minutely.sort_values("minute").tail(60)
-            fig = go.Figure(go.Scatter(x=m["minute"], y=m["trips"], mode="lines", line=dict(color=ACCENT, width=2.4),
-                                       fill="tozeroy", fillcolor="rgba(37,125,224,0.12)",
-                                       hovertemplate="%{x|%H:%M}<br>%{y:,} chuyến<extra></extra>"))
-            fig.update_layout(title="Số chuyến mỗi phút (60 phút gần nhất, giờ UTC)")
-            st.plotly_chart(style(fig, 300, False), use_container_width=True, key="live_line")
+        # biểu đồ mốc 10 giây (live_secondly) để chuyển động rõ; nếu chưa có thì lùi về mốc phút
+        series, tcol, step, unit_lbl = (secondly, "ts", "10s", "10 giây") if (secondly is not None and not secondly.empty) \
+            else (minutely, "minute", "1min", "phút")
+        if series is not None and not series.empty:
+            m = series.sort_values(tcol).copy()
+            m[tcol] = pd.to_datetime(m[tcol])
+            m = m[m[tcol] >= now - pd.Timedelta(minutes=60)]  # chỉ 60 phút gần nhất tính theo giờ hiện tại (UTC)
+            if m.empty:
+                st.caption("Chưa có chuyến nào trong 60 phút gần nhất (luồng live vừa khởi động hoặc đã dừng).")
+            else:
+                # điền đủ từng mốc để đường gãy ở chỗ thiếu dữ liệu thay vì nối thẳng qua khoảng trống
+                full_idx = pd.date_range(m[tcol].min(), m[tcol].max(), freq=step)
+                m = m.set_index(tcol).reindex(full_idx)
+                x_vn = m.index + TZ_VN  # hiển thị theo giờ Việt Nam
+                fig = go.Figure(go.Scatter(x=x_vn, y=m["trips"], mode="lines", line=dict(color=ACCENT, width=2.4),
+                                           connectgaps=False,
+                                           fill="tozeroy", fillcolor="rgba(37,125,224,0.12)",
+                                           hovertemplate="%{x|%d/%m %H:%M:%S}<br>%{y:,} chuyến<extra></extra>"))
+                fig.update_layout(title=f"Số chuyến mỗi {unit_lbl} (60 phút gần nhất, giờ Việt Nam)")
+                st.plotly_chart(style(fig, 300, False), use_container_width=True, key="live_line")
         if lzone is not None and not lzone.empty:
             z = lzone.sort_values("trips", ascending=False).head(12).sort_values("trips")
             fig2 = go.Figure(go.Bar(x=z["trips"], y=z["zone"], orientation="h", marker_color=ACCENT, marker_cornerradius=4,

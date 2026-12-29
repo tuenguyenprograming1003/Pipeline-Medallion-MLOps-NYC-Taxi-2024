@@ -88,7 +88,7 @@ cmd_reset() {  # xóa dữ liệu pipeline trong bucket lake (giữ bucket data 
 # ---------- LIVE: stream liên tục, không dừng ----------
 LIVE_RATE="${LIVE_RATE:-300}"           # message/giây do producer live gửi
 LIVE_CORES="${LIVE_CORES:-4}"           # core cho ứng dụng live (để lại phần còn lại cho truy vấn khác)
-LIVE_GOLD_INTERVAL="${LIVE_GOLD_INTERVAL:-120}"   # giây giữa hai lần tính lại Gold live
+LIVE_GOLD_INTERVAL="${LIVE_GOLD_INTERVAL:-20}"    # giây giữa hai lần tính lại Gold live (nhỏ -> biểu đồ live cập nhật mượt hơn)
 
 submit_bg() {  # submit_bg <job.py> <cores> <logfile>: chạy nền trong container spark-master (cùng bộ cổng với submit)
   local job=$1 cores=$2 log=$3
