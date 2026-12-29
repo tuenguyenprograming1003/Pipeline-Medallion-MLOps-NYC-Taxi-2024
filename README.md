@@ -27,8 +27,24 @@ nyc_taxi/
 ## 1. Cài đặt một lần
 
 1. Docker Desktop (hoặc Docker Engine + Compose v2). Cấp RAM **12 GB**, CPU **>= 6**, Swap 2 GB. Trên macOS nhớ chia sẻ ổ chứa `data/` và `minio/` trong Settings > Resources > File sharing.
-2. Tải dữ liệu NYC TLC Yellow Taxi 2024 (12 file Parquet) từ trang https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page vào `data/`, và bảng khu vực:
-   `curl -L -o ../data/taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv`
+2. Tải dữ liệu NYC TLC Yellow Taxi 2024 (12 file Parquet) vào `data/`, và bảng khu vực. Trang gốc: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page — hoặc tải thẳng từ các link dưới đây:
+
+   ```bash
+   mkdir -p ../data
+   # 12 file dữ liệu chuyến (2024-01 .. 2024-12)
+   for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
+     curl -L -o "../data/yellow_tripdata_2024-$m.parquet" \
+       "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-$m.parquet"
+   done
+   # bảng tra cứu khu vực
+   curl -L -o ../data/taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+   ```
+
+   Link tải trực tiếp từng tháng (cùng nguồn cloudfront chính thức của NYC TLC):
+   `https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet` …
+   `https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-12.parquet`
+
+   Gợi ý: chạy thử chỉ cần vài tháng đầu (xem `ALL_MONTHS`/`STREAM_MONTHS` ở bước 3); không bắt buộc tải đủ 12 file.
 3. Sửa `.env`:
    - Chạy một máy: bỏ qua các dòng `MASTER_IP`/`WORKER*_IP` (chỉ cần cho chế độ cụm nhiều máy, xem `README-CLUSTER.md`).
    - Đổi `MINIO_PASSWORD`.
